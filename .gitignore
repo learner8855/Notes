@@ -1,0 +1,12 @@
+# Never commit real client data
+clientdesk-backup-*.json
+tickets-*.csv
+communication-*.csv
+*.xlsx
+*.xls
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
