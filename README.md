@@ -23,6 +23,10 @@ Data is stored in the browser's `localStorage` (key `clientdesk.v1`). It is **pe
 
 The app starts with fictional sample data. Use **Clear sample data & start fresh** on the banner to begin empty.
 
+## Cloud mode (sign-in and cloud storage)
+
+By default data lives in your browser only. To get a login and keep your data in the cloud (so you can use it from any device), connect a free Supabase project: see [SETUP-CLOUD.md](SETUP-CLOUD.md). Until `config.js` is filled in, the app stays in local mode.
+
 ## Host it
 
 Any static host works (GitHub Pages, Netlify, an internal web server). With GitHub Pages: *Settings → Pages → Deploy from branch → `main` / root*.
