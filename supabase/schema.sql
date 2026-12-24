@@ -21,3 +21,8 @@ create policy "owner can update" on public.app_state for update to authenticated
 
 create policy "owner can delete" on public.app_state for delete to authenticated
   using ((select auth.uid()) = user_id);
+
+-- Let signed-in users reach this one table through the Data API (RLS above still limits them
+-- to their own row). Visitors who are not signed in get no access.
+revoke all on public.app_state from anon;
+grant select, insert, update, delete on public.app_state to authenticated;
