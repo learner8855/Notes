@@ -795,7 +795,7 @@ function runExport(id){
   exportRows(cols,trackRows(),(fileBit(x.name)||'export')+'-'+viewBit());
 }
 function expMenu(el,id){
-  pop(`<button class="pi" data-a="expRun" data-id="${id}">Export now</button><button class="pi" data-a="expEdit" data-id="${id}">Edit or rename…</button><button class="pi" data-a="expDel" data-id="${id}" style="color:var(--red)">Delete</button>`,el.isConnected?el:$("[data-a=setMenu]"));
+  pop(`<button class="pi" data-a="expRun" data-id="${id}">Export now</button><button class="pi" data-a="expEdit" data-id="${id}">Edit or rename…</button><button class="pi" data-a="expDel" data-id="${id}" style="color:var(--red)">Delete</button>`,$("[data-a=setMenu]"));
 }
 function exportChosen(editId){
   const ed=editId?expBy(editId):null;let sel=ed?ed.cols.filter(k=>COLBY[k]):['ref','title'],drag=null,over=null;
