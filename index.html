@@ -126,6 +126,8 @@ textarea.code{width:100%;min-height:150px;font:12px ui-monospace,Consolas,monosp
 .qv div{padding:8px 16px;border-left:1px solid var(--line);min-width:120px;white-space:nowrap}
 .qv div:first-child{border-left:0;box-shadow:inset 3px 0 var(--acc)}
 .qv small{display:block;color:var(--mute);font-size:11.5px}
+.tcount{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.tcount b{font-variant-numeric:tabular-nums}
 .bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--accsoft);border:1px solid var(--acc);border-radius:12px;padding:8px 12px;margin-bottom:12px}
 .bulk select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 8px}
 .tgrid{overflow:auto;max-height:calc(100vh - 340px);min-height:180px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
@@ -660,10 +662,14 @@ function renderTList(){
   if(!rows.length){el.innerHTML=`<div class="card empty">No tickets match this view and its filters. ${Object.keys(colF).length||F.t.q?'<br><button class="btn s" style="margin-top:10px" data-a="clearFilters">Clear all filters</button>':''}</div>`;return}
   if(F.t.view==='board'){
     el.innerHTML=`<div class="board">`+STATUS.map(s=>{const items=rows.filter(t=>t.status===s);
-      return `<div class="col"><h4><span>${s}</span><span>${items.length}</span></h4>`+items.map(t=>`<div class="kc" data-a="openTicket" data-id="${t.id}"><div style="display:flex;justify-content:space-between;gap:6px"><span class="ref">${esc(t.ref)}</span>${tag(t.priority,pCol[t.priority]||'gry')}</div><div class="tt">${esc(t.title||'(no description yet)')}</div><div class="sm mut">${esc(cn(t.clientId))}${t.pendingWith?' · pending with '+esc(t.pendingWith):''}</div><div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">${tag(t.type,tCol[t.type])}${t.due?`<span class="sm ${isLate(t)?'late':'mut'}">${fDate(t.due)}</span>`:''}${(t.tags||[]).map(id=>{const g=tagBy(id);return g?`<span class="chip" style="background:${esc(g.color)};color:${ink(g.color)}">${esc(g.name)}</span>`:''}).join('')}</div></div>`).join('')+`</div>`}).join('')+`</div>`;
+      return `<div class="col"><h4><span>${s}</span><span>${items.length}</span></h4>`+items.map(t=>`<div class="kc" data-a="openTicket" data-id="${t.id}"><div style="display:flex;justify-content:space-between;gap:6px"><span class="ref">${esc(t.ref)}</span>${tag(t.priority,pCol[t.priority]||'gry')}</div><div class="tt">${esc(t.title||'(no description yet)')}</div><div class="sm mut">${esc(cn(t.clientId))}${t.pendingWith?' · pending with '+esc(t.pendingWith):''}</div><div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">${tag(t.type,tCol[t.type])}${t.due?`<span class="sm ${isLate(t)?'late':'mut'}">${fDate(t.due)}</span>`:''}${(t.tags||[]).map(id=>{const g=tagBy(id);return g?`<span class="chip" style="background:${esc(g.color)};color:${ink(g.color)}">${esc(g.name)}</span>`:''}).join('')}</div></div>`).join('')+`</div>`}).join('')+`</div>`+countBar(rows.length);
     return;
   }
-  el.innerHTML=tableHTML(rows);
+  el.innerHTML=tableHTML(rows)+countBar(rows.length);
+}
+function countBar(n){
+  const f=Object.keys(colF).length||F.t.q;
+  return `<div class="tcount" role="status"><span>Showing <b>${n}</b> of <b>${S.tickets.length}</b> issues</span>${f?'<button class="btn s" data-a="clearFilters">Clear filters</button>':''}</div>`;
 }
 function renderBulk(rows){
   const el=$('#tbulk');if(!el)return;
