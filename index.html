@@ -126,6 +126,8 @@ textarea.code{width:100%;min-height:150px;font:12px ui-monospace,Consolas,monosp
 .qv div{padding:8px 16px;border-left:1px solid var(--line);min-width:120px;white-space:nowrap}
 .qv div:first-child{border-left:0;box-shadow:inset 3px 0 var(--acc)}
 .qv small{display:block;color:var(--mute);font-size:11.5px}
+button.stat{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.stat:hover{border-color:var(--acc)}
 .tcount{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px}
 .tcount b{font-variant-numeric:tabular-nums}
 .bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--accsoft);border:1px solid var(--acc);border-radius:12px;padding:8px 12px;margin-bottom:12px}
@@ -459,7 +461,7 @@ const tagBy=id=>S.tags.find(g=>g.id===id);
 const tagName=id=>tagBy(id)?.name||'';
 
 let view='dash';
-const F={t:{q:'',client:'',view:'table'},c:{q:'',kind:'',client:'',fu:''}};
+const F={t:{q:'',client:'',view:'table',focus:''},c:{q:'',kind:'',client:'',fu:''}};
 let colF={},sortSt=null,SEL=new Set(),DUP=new Set(),SELROW=null,SELCOL=null,PF=null,DRAG=null,QVHOV=false;
 function loadViewState(){const v=S.prefs.views.find(x=>x.id===S.prefs.view)||S.prefs.views[0];F.t.q=v.q||'';colF=clone(v.colF||{});sortSt=v.sort?clone(v.sort):null}
 loadViewState();
@@ -503,7 +505,8 @@ function render(){
   if(view==='tickets'){renderTabs();renderTBanner();renderTList();renderQV(tk(SELROW))}
   if(view==='comms')renderCList();
 }
-function go(v){view=v;render();window.scrollTo(0,0)}
+const FOCUS={open:['Open tickets',t=>isOpen(t)],late:['Overdue tickets',t=>isLate(t)],wait:['Awaiting client',t=>isOpen(t)&&t.status==='Awaiting Client']};
+function go(v){F.t.focus='';view=v;render();window.scrollTo(0,0)}
 
 /* ---------- Dashboard ---------- */
 function vDash(){
@@ -517,9 +520,9 @@ function vDash(){
   return `<div class="head"><div><h1>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}</h1><span class="sub">${P(today()).toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}${F.t.client?' · '+esc(cn(F.t.client)):''}</span></div>
   <div class="r"><button class="btn" data-a="newComm">+ Log communication</button><button class="btn p" data-a="newTicket">+ New ticket</button></div></div>
   <div class="stats">
-   <div class="card stat blu"><span class="si">${ic('tickets')}</span><div><b>${open.length}</b><span>Open tickets</span></div></div>
-   <div class="card stat red"><span class="si">${ic('alert')}</span><div><b>${late.length}</b><span>Overdue tickets</span></div></div>
-   <div class="card stat amb"><span class="si">${ic('clock')}</span><div><b>${aw.length}</b><span>Awaiting client</span></div></div>
+   <button type="button" class="card stat blu" data-a="focus" data-id="open" title="Show these tickets"><span class="si">${ic('tickets')}</span><div><b>${open.length}</b><span>Open tickets</span></div></button>
+   <button type="button" class="card stat red" data-a="focus" data-id="late" title="Show these tickets"><span class="si">${ic('alert')}</span><div><b>${late.length}</b><span>Overdue tickets</span></div></button>
+   <button type="button" class="card stat amb" data-a="focus" data-id="wait" title="Show these tickets"><span class="si">${ic('clock')}</span><div><b>${aw.length}</b><span>Awaiting client</span></div></button>
    <div class="card stat ${fuDue.length?'red':''}"><span class="si">${ic('bell')}</span><div><b>${fuDue.length}</b><span>Follow-ups due today or earlier</span></div></div>
   </div>
   <div class="grid2">
@@ -555,7 +558,7 @@ function inView(t,v){
 }
 const countView=v=>S.tickets.filter(t=>inView(t,v)&&inClient(t)).length;
 function matchQ(t){const q=F.t.q.trim().toLowerCase();return !q||COLS.some(c=>!c.calc&&c.v(t).toLowerCase().includes(q))}
-function viewRows(){return S.tickets.filter(t=>inView(t,curView())&&(!F.t.client||t.clientId===F.t.client)&&matchQ(t))}
+function viewRows(){return S.tickets.filter(t=>inView(t,curView())&&(!F.t.client||t.clientId===F.t.client)&&matchQ(t)&&(!F.t.focus||FOCUS[F.t.focus][1](t)))}
 function passColF(t){
   for(const k in colF){
     const f=colF[k],c=COLBY[k];if(!c)continue;const v=c.v(t);
@@ -612,7 +615,7 @@ function renderTabs(){
   el.innerHTML=order.map(v=>`<button class="tab2 ${p.view===v.id?'on':''}" draggable="true" data-a="tab" data-id="${v.id}" title="Click to open. Click again (or right-click) to rename, pin or delete. Drag to reorder.">${v.pin?'📌 ':''}${esc(v.name)}${v.builtin?`<span class="cnt">${countView(v)}</span>`:''}</button>`).join('');
 }
 function setView(id){
-  S.prefs.view=id;loadViewState();SEL.clear();save();
+  F.t.focus='';S.prefs.view=id;loadViewState();SEL.clear();save();
   const i=$('[data-f="t.q"]');if(i)i.value=F.t.q;
   renderTabs();renderTList();
 }
@@ -659,7 +662,7 @@ function renderTList(){
   const rows=trackRows();
   const sc=S.prefs.views;$('#stl').innerHTML=[...new Set([...STATUS,...S.tickets.map(t=>t.hdStatus).filter(Boolean)])].map(s=>`<option value="${esc(s)}">`).join('');
   renderBulk(rows);
-  if(!rows.length){el.innerHTML=`<div class="card empty">No tickets match this view and its filters. ${Object.keys(colF).length||F.t.q?'<br><button class="btn s" style="margin-top:10px" data-a="clearFilters">Clear all filters</button>':''}</div>`;return}
+  if(!rows.length){el.innerHTML=`<div class="card empty">No tickets match this view and its filters. ${Object.keys(colF).length||F.t.q||F.t.focus?'<br><button class="btn s" style="margin-top:10px" data-a="clearFilters">Clear all filters</button>':''}</div>`;return}
   if(F.t.view==='board'){
     el.innerHTML=`<div class="board">`+STATUS.map(s=>{const items=rows.filter(t=>t.status===s);
       return `<div class="col"><h4><span>${s}</span><span>${items.length}</span></h4>`+items.map(t=>`<div class="kc" data-a="openTicket" data-id="${t.id}"><div style="display:flex;justify-content:space-between;gap:6px"><span class="ref">${esc(t.ref)}</span>${tag(t.priority,pCol[t.priority]||'gry')}</div><div class="tt">${esc(t.title||'(no description yet)')}</div><div class="sm mut">${esc(cn(t.clientId))}${t.pendingWith?' · pending with '+esc(t.pendingWith):''}</div><div style="margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">${tag(t.type,tCol[t.type])}${t.due?`<span class="sm ${isLate(t)?'late':'mut'}">${fDate(t.due)}</span>`:''}${(t.tags||[]).map(id=>{const g=tagBy(id);return g?`<span class="chip" style="background:${esc(g.color)};color:${ink(g.color)}">${esc(g.name)}</span>`:''}).join('')}</div></div>`).join('')+`</div>`}).join('')+`</div>`+countBar(rows.length);
@@ -668,8 +671,8 @@ function renderTList(){
   el.innerHTML=tableHTML(rows)+countBar(rows.length);
 }
 function countBar(n){
-  const f=Object.keys(colF).length||F.t.q;
-  return `<div class="tcount" role="status"><span>Showing <b>${n}</b> of <b>${S.tickets.length}</b> issues</span>${f?'<button class="btn s" data-a="clearFilters">Clear filters</button>':''}</div>`;
+  const f=Object.keys(colF).length||F.t.q||F.t.focus;
+  return `<div class="tcount" role="status"><span>Showing <b>${n}</b> of <b>${S.tickets.length}</b> issues${F.t.focus?' · <b>'+FOCUS[F.t.focus][0]+'</b> only':''}</span>${f?`<button class="btn s" data-a="clearFilters">${F.t.focus?'Show all':'Clear filters'}</button>`:''}</div>`;
 }
 function renderBulk(rows){
   const el=$('#tbulk');if(!el)return;
@@ -1223,7 +1226,8 @@ document.addEventListener('click',e=>{
    case 'pfClear':delete colF[PF.k];if(sortSt&&sortSt.k===PF.k)sortSt=null;closePop();renderTList();break;
    case 'pfCancel':closePop();break;
    case 'pfOk':pfApply();break;
-   case 'clearFilters':colF={};sortSt=null;F.t.q='';{const i=$('[data-f="t.q"]');if(i)i.value=''}renderTList();break;
+   case 'focus':F.t.focus=id;F.t.q='';colF={};sortSt=null;SEL.clear();S.prefs.view='all';F.t.view='table';view='tickets';render();window.scrollTo(0,0);break;
+   case 'clearFilters':F.t.focus='';colF={};sortSt=null;F.t.q='';{const i=$('[data-f="t.q"]');if(i)i.value=''}renderTList();break;
    case 'selClear':SEL.clear();renderTList();break;
    case 'bDel':confirmBox(`Delete ${SEL.size} selected ticket${SEL.size>1?'s':''}? Linked communication is kept but unlinked.`,()=>{const ids=new Set(SEL);S.comms.forEach(c=>{if(ids.has(c.ticketId))c.ticketId=''});S.tickets=S.tickets.filter(t=>!ids.has(t.id));SEL.clear();save();closeModal();render()});break;
    case 'dupNow':{const n=findDups();if(view!=='tickets'){view='tickets';render()}else{renderTBanner();renderTList()}closeModal();toast(n?`${n} rows look duplicated and are highlighted`:'No duplicates found');break}
