@@ -287,6 +287,7 @@ html:has(#auth){overflow:hidden}
 .xs{display:flex;gap:8px;margin-top:14px}.xs[hidden]{display:none}.xs input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
 #xerr{min-height:20px;margin-top:8px}
 @media(max-width:600px){.xp{grid-template-columns:1fr}.xl{height:26vh}}
+.edot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:5px;vertical-align:middle}
 /* ---------- Noteit brand: note yellow and navy ---------- */
 :root{--y:#ffd02e;--k:#1a2033}
 input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
@@ -367,30 +368,30 @@ const normTxt=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
 const COLS=[
  {k:'sno',l:'S.No',w:64,calc:1},
  {k:'age',l:'Ageing',w:90,t:'num',calc:1,v:t=>{if(isClosedT(t)||!t.created)return '';const d=Math.floor((new Date(today()+'T00:00')-new Date(t.created.slice(0,10)+'T00:00'))/864e5);return String(Math.max(0,d))}},
- {k:'ref',l:'Issue ID',w:130,ed:'text'},
- {k:'title',l:'Issue Description',w:320,ed:'text',wr:1},
- {k:'client',l:'Client',w:150,ed:'client',v:t=>cn(t.clientId)},
- {k:'project',l:'Project',w:120,ed:'text'},
- {k:'category',l:'Category',w:140,ed:'text',v:t=>t.category||t.type},
- {k:'priority',l:'Priority',w:120,ed:'prio'},
- {k:'createdBy',l:'Created By',w:110,ed:'text'},
- {k:'assignee',l:'Assigned To',w:110,ed:'text'},
- {k:'status',l:'Status',w:150,ed:'status',v:t=>stTxt(t)},
+ {k:'ref',l:'Issue ID',w:130},
+ {k:'title',l:'Issue Description',w:320,wr:1},
+ {k:'client',l:'Client',w:150,v:t=>cn(t.clientId)},
+ {k:'project',l:'Project',w:120},
+ {k:'category',l:'Category',w:140,v:t=>t.category||t.type},
+ {k:'priority',l:'Priority',w:120},
+ {k:'createdBy',l:'Created By',w:110},
+ {k:'assignee',l:'Assigned To',w:110},
+ {k:'status',l:'Status',w:150,v:t=>stTxt(t)},
  {k:'tags',l:'Tags',w:170,tags:1,v:t=>(t.tags||[]).map(tagName).join(', ')},
  {k:'remarks1',l:'Remarks1',w:180,ed:'text',wr:1},
- {k:'devResp',l:'Dev Responsibility',w:140,ed:'text'},
- {k:'targetDev',l:'Target Dev Date',w:130,t:'date',ed:'date'},
- {k:'due',l:'Target Delivery Date',w:150,t:'date',ed:'date'},
- {k:'zonePatch',l:'Zone Patch',w:110,ed:'text'},
- {k:'implRef',l:'IMPL Reference No',w:150,ed:'text'},
+ {k:'devResp',l:'Dev Responsibility',w:140},
+ {k:'targetDev',l:'Target Dev Date',w:130,t:'date'},
+ {k:'due',l:'Target Delivery Date',w:150,t:'date'},
+ {k:'zonePatch',l:'Zone Patch',w:110},
+ {k:'implRef',l:'IMPL Reference No',w:150},
  {k:'reportedBy',l:'Reported By',w:120,ed:'text'},
  {k:'pendingWith',l:'Pending With',w:120,ed:'text'},
- {k:'created',l:'Created On',w:120,t:'date',ed:'date',v:t=>(t.created||'').slice(0,10)},
- {k:'targetImpl',l:'Targeted Date From IMPL',w:170,t:'date',ed:'date'},
- {k:'build',l:'Build No',w:100,ed:'text'},
- {k:'serverType',l:'Server Type',w:110,ed:'text'},
- {k:'repeatedId',l:'Repeated Point ID',w:140,ed:'text'},
- {k:'refIssue',l:'Reference Issue ID',w:150,ed:'text'},
+ {k:'created',l:'Created On',w:120,t:'date',v:t=>(t.created||'').slice(0,10)},
+ {k:'targetImpl',l:'Targeted Date From IMPL',w:170,t:'date'},
+ {k:'build',l:'Build No',w:100},
+ {k:'serverType',l:'Server Type',w:110},
+ {k:'repeatedId',l:'Repeated Point ID',w:140},
+ {k:'refIssue',l:'Reference Issue ID',w:150},
  {k:'remarks',l:'Remarks',w:200,ed:'text',wr:1}];
 const COLBY={};COLS.forEach(c=>{COLBY[c.k]=c;c.v=c.v||(t=>String(t[c.k]??''))});
 const rawVal=(t,c)=>c.k==='client'?t.clientId:c.k==='status'?stTxt(t):c.k==='category'?(t.category||t.type):c.k==='created'?(t.created||'').slice(0,10):(t[c.k]??'');
@@ -623,7 +624,7 @@ function cellHTML(t,c,i){
     case 'age':{const a=c.v(t);if(a==='')return '<span class="mut">—</span>';const n=+a;return `<span class="age ${n>=60?'r':n>=30?'a':''}">${n}</span>`}
     case 'ref':{const base=S.prefs.hdBase.replace(/\/+$/,'');const ok=/^\d+$/.test(t.ref)&&/^https:\/\//i.test(base);
       return (ok?`<a class="idpill" href="${esc(base)}/edit_bug.aspx?id=${esc(t.ref)}" target="_blank" rel="noopener" title="Open in the helpdesk">${esc(t.ref)}</a>`:`<span class="idpill">${esc(t.ref)}</span>`)+` <button class="dbtn" data-a="openTicket" data-id="${t.id}" title="Open details, notes and linked communication">⤢</button>`}
-    case 'title':return t.title?esc(t.title):'<span class="mut">(no description yet — double-click to add)</span>';
+    case 'title':return t.title?esc(t.title):'<span class="mut">(no description yet)</span>';
     case 'priority':return tag(t.priority,pCol[t.priority]||'gry');
     case 'status':return tag(stTxt(t),sCol[t.status]);
     case 'tags':return (t.tags||[]).map(id=>{const g=tagBy(id);return g?`<span class="chip" style="background:${esc(g.color)};color:${ink(g.color)}">${esc(g.name)}</span>`:''}).join('')||'<span class="mut" title="Click to pick tags">＋</span>';
@@ -642,7 +643,7 @@ function tableHTML(rows){
   let h=`<div class="tgrid"><table class="t2" style="width:${left}px"><colgroup><col style="width:40px">${cols.map(c=>`<col style="width:${W(c)}px">`).join('')}</colgroup><thead><tr>`+
    `<th class="ck ${fz>0?'fz':''}" style="${fz>0?'left:0;':''}"><div class="th"><input type="checkbox" data-a="selAll" ${allSel?'checked':''} title="Select all rows shown (Ctrl+A)"></div></th>`+
    cols.map((c,i)=>{const act=colF[c.k]||(sortSt&&sortSt.k===c.k);
-     return `<th data-col="${c.k}" draggable="true" class="${fzc(i)?'fz':''} ${i===lastFz?'fzl':''}" style="${fzc(i)?`left:${offs[i]}px`:''}"><div class="th"><span class="lb" title="${esc(c.l)}">${esc(c.l)}</span>${c.k==='sno'?'':`<button class="fb ${act?'act':''}" data-a="colFilter" data-id="${c.k}" data-keep title="Sort / filter ${esc(c.l)}">▾</button>`}</div><i class="rz" data-rz="${c.k}" title="Drag to resize. Double-click to reset."></i></th>`}).join('')+`</tr></thead><tbody>`;
+     return `<th data-col="${c.k}" draggable="true" class="${fzc(i)?'fz':''} ${i===lastFz?'fzl':''}" style="${fzc(i)?`left:${offs[i]}px`:''}"><div class="th"><span class="lb" title="${esc(c.l)} · ${c.ed?'Your field (double-click a cell to edit)':c.tags?'Your tags (click a cell to choose)':c.calc?'Worked out automatically':'From the helpdesk (read only)'}">${esc(c.l)}${c.ed?'<i class="edot" aria-label="editable"></i>':''}</span>${c.k==='sno'?'':`<button class="fb ${act?'act':''}" data-a="colFilter" data-id="${c.k}" data-keep title="Sort / filter ${esc(c.l)}">▾</button>`}</div><i class="rz" data-rz="${c.k}" title="Drag to resize. Double-click to reset."></i></th>`}).join('')+`</tr></thead><tbody>`;
   rows.forEach((t,ri)=>{
     const col=p.prioColors[t.priority];
     const tint=DUP.has(t.id)?'color-mix(in srgb,#e5484d 30%,transparent)':(p.rowTint&&col&&hexOK(col)?`color-mix(in srgb,${col} 15%,transparent)`:'transparent');
@@ -1053,9 +1054,9 @@ function importRows(rows){
     let c=S.clients.find(x=>x.name.toLowerCase()===orgName.toLowerCase());
     if(!c){c={id:uid(),name:orgName,contact:'',email:'',phone:'',notes:''};S.clients.push(c)}
     const cat=g(r,ix.cat),st=g(r,ix.st);
-    const hd={ref,type:mapType(cat),category:cat,title:g(r,ix.desc)||ref,clientId:c.id,priority:mapPr(g(r,ix.prio)),status:mapSt(st),hdStatus:st,due:pd(g(r,ix.due)),project:g(r,ix.project),build:g(r,ix.build),assignee:g(r,ix.asg),clientRef:g(r,ix.cref),createdBy:g(r,ix.by)||g(r,ix.rep),reportedBy:g(r,ix.rep),targetDev:pd(g(r,ix.tdev)),serverType:g(r,ix.srv),repeatedId:g(r,ix.rpt),refIssue:g(r,ix.refi)};
+    const hd={ref,type:mapType(cat),category:cat,title:g(r,ix.desc)||ref,clientId:c.id,priority:mapPr(g(r,ix.prio)),status:mapSt(st),hdStatus:st,due:pd(g(r,ix.due)),project:g(r,ix.project),build:g(r,ix.build),assignee:g(r,ix.asg),clientRef:g(r,ix.cref),createdBy:g(r,ix.by)||g(r,ix.rep),targetDev:pd(g(r,ix.tdev)),serverType:g(r,ix.srv),repeatedId:g(r,ix.rpt),refIssue:g(r,ix.refi)};
     Object.assign(hd,{devResp:g(r,ix.dev),zonePatch:g(r,ix.zone),implRef:g(r,ix.impl),targetImpl:pd(g(r,ix.timpl))});
-    const own={pendingWith:g(r,ix.pend),remarks:g(r,ix.rem),remarks1:g(r,ix.rem1)};
+    const own={reportedBy:ix.by>=0?g(r,ix.rep):'',pendingWith:g(r,ix.pend),remarks:g(r,ix.rem),remarks1:g(r,ix.rem1)};
     const created=pd(g(r,ix.cre));
     const old=S.tickets.find(t=>normRef(t.ref)===normRef(ref));
     if(old){Object.entries(hd).forEach(([k,v])=>{if(v!=='')old[k]=v});Object.entries(own).forEach(([k,v])=>{if(v!==''&&!old[k])old[k]=v});if(created)old.created=created+'T00:00';old.updated=now;upd++}
