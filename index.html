@@ -11,6 +11,7 @@
 :root[data-theme=dark]{color-scheme:dark;--bg:#141926;--panel:#1d2435;--ink:#eef0f6;--mute:#a3aec2;--line:#323c53;--acc:#ffd02e;--acc-ink:#1a2033;--accsoft:#3a3829;
 --red:#ff8178;--redsoft:#3a1f1f;--amb:#ffa468;--ambsoft:#43291b;--grn:#5ed39a;--grnsoft:#173126;--blu:#6fb0f5;--blusoft:#17283d;--pur:#b794f0;--pursoft:#2a2040;--gry:#b4bed0;--grysoft:#2a3348;--sh:0 1px 2px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -274,6 +275,18 @@ html:has(#auth){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.lg-s li{animation:none;opacity:1}.lg-w svg{animation:none}}
 @media(max-width:860px){.lg{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lg-s{order:-1;padding:74px 24px 22px}.lg-s h2{margin:0;font-size:27px}.lg-t,.lg-s ol{display:none}.lg-a{padding:12px 24px 28px}.lg-a .brand{position:absolute;top:18px;left:24px}.lg-f{margin:0 auto}
 :root:not([data-theme=dark]) .lg-a .brand{color:#1a2033}:root:not([data-theme=dark]) .lg-a .brand svg path:first-child{fill:#fff}:root:not([data-theme=dark]) .lg-a .brand svg path:nth-child(2){fill:#c9cedb}}
+.mh{padding:6px 10px 4px;font-size:12px;font-weight:600;color:var(--mute)}.ms{border-top:1px solid var(--line);margin:6px 0}
+.pr{display:flex}.pr .pi{flex:1;min-width:0}.pr .pi span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr .pi small{color:var(--mute)}.pr .dbtn{padding:0 10px;font-size:17px}
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:16px}.xh{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:6px}.xh b{margin-right:auto}
+.xl{height:min(340px,42vh);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px;margin:0;list-style:none}
+.xl label{display:flex;gap:9px;align-items:center;padding:6px 8px;border-radius:7px;cursor:pointer}.xl label:hover{background:var(--grysoft)}
+.xl li{display:flex;align-items:center;gap:4px;padding:4px 6px;border-radius:7px;border-block:2px solid transparent}.xl li[data-k]{cursor:grab}.xl li[data-k]:hover{background:var(--grysoft)}
+.xl li i{width:24px;font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}.xl li span{flex:1;min-width:0}
+.xl li button{border:0;background:none;cursor:pointer;width:28px;height:28px;border-radius:6px}.xl li button:hover:not([disabled]){background:var(--accsoft)}.xl li button[disabled]{opacity:.25;cursor:default}
+.xl li.dt{border-top-color:var(--acc)}.xl li.db{border-bottom-color:var(--acc)}
+.xs{display:flex;gap:8px;margin-top:14px}.xs[hidden]{display:none}.xs input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px}
+#xerr{min-height:20px;margin-top:8px}
+@media(max-width:600px){.xp{grid-template-columns:1fr}.xl{height:26vh}}
 /* ---------- Noteit brand: note yellow and navy ---------- */
 :root{--y:#ffd02e;--k:#1a2033}
 input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
@@ -387,7 +400,7 @@ let persistOK=true;
 const BUILTIN=[['all','All'],['active','Active'],['live','Deployed on Live'],['closed','Closed issue IDs'],['others','Issue IDs created by others']];
 const PDEF=()=>({colOrder:COLS.map(c=>c.k),colHidden:['build','repeatedId'],colW:{},freeze:0,qv:['ref','devResp','implRef','tags','zonePatch'],
   prioColors:{'Show Stopper':'#e5484d',High:'#f5a524',Med:'#3b82f6',Low:'#22a06b'},rowTint:true,closedMove:true,
-  hdBase:'',me:'',view:'all',
+  hdBase:'',me:'',view:'all',exports:[],
   views:BUILTIN.map(([id,name])=>({id,name,builtin:1}))});
 const REAL=[
 ["1001","Checkout fails when coupon and gift card are combined","2026-10-02T10:15","priya","Storefront","Bug","SHOW STOPPER","alex","Under Development","LIVE","","","sam"],
@@ -718,7 +731,7 @@ function colsMenu(btn){
   pop(`<div class="sm mut" style="padding:4px 8px">Show columns</div><div class="pl">${p.colOrder.map(k=>`<label><input type="checkbox" data-pa="colShow" data-id="${k}" ${p.colHidden.includes(k)?'':'checked'}>${esc(COLBY[k].l)}</label>`).join('')}</div><button class="pi" data-a="colsAll">Show all columns</button>`,btn);
 }
 function setMenu(btn){
-  pop(`<button class="pi" data-a="hdGrab">🔄 Get / refresh from helpdesk…</button><button class="pi" data-a="exportTickets">⬇ Export CSV (all columns)</button><button class="pi" data-a="exportChosen">⬇ Export CSV with chosen columns…</button><button class="pi" data-a="importCsv">⬆ Import from helpdesk CSV…</button><button class="pi" data-a="dupNow">🔍 Check for duplicates now</button><button class="pi" data-a="tsettings">⚙ Tracker settings…</button>`,btn);
+  pop(`<button class="pi" data-a="hdGrab">🔄 Get / refresh from helpdesk…</button><div class="ms"></div><div class="mh">Export</div><button class="pi" data-a="exportTickets">⬇ Export CSV (all columns)</button><button class="pi" data-a="exportChosen">⬇ Export CSV with chosen columns…</button>${S.prefs.exports.length?`<div class="mh">Saved exports</div>`+S.prefs.exports.map(x=>`<div class="pr"><button class="pi" data-a="expRun" data-id="${x.id}" title="Export these ${x.cols.length} columns now"><span>${esc(x.name)}</span><small>${x.cols.length}</small></button><button class="dbtn" data-a="expMenu" data-id="${x.id}" aria-label="Options for ${esc(x.name)}" title="Edit, rename or delete">⋯</button></div>`).join(''):''}<div class="ms"></div><button class="pi" data-a="importCsv">⬆ Import from helpdesk CSV…</button><button class="pi" data-a="dupNow">🔍 Check for duplicates now</button><button class="pi" data-a="tsettings">⚙ Tracker settings…</button>`,btn);
 }
 /* column filter / sort popover */
 const OPS={num:[['','No condition'],['gt','Greater than'],['lt','Less than'],['eq','Equals']],date:[['','No condition'],['before','Before'],['after','After'],['eq','On']],text:[['','No condition'],['has','Contains'],['not','Does not contain'],['eq','Equals']]};
@@ -766,13 +779,67 @@ function addIds(text,clientId){
 }
 const csvCell=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
 const toCSV=(h,rows)=>[h,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const fileBit=s=>s.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').toLowerCase();
 function exportRows(cols,rows,name){
-  deliver('Tickets CSV',name+'-'+today()+'.csv',toCSV(cols.map(c=>c.l),rows.map((t,i)=>cols.map(c=>c.k==='sno'?i+1:c.v(t)))),'text/csv');
+  if(!rows.length){toast('No rows to export in this view');return}
+  deliver('Tickets CSV',`noteit-${name}-${today()}.csv`,toCSV(cols.map(c=>c.l),rows.map((t,i)=>cols.map(c=>c.k==='sno'?i+1:c.v(t)))),'text/csv',`Exported ${plural(rows.length,'row')} × ${plural(cols.length,'column')}`);
 }
-function exportChosen(){
-  const sh=new Set(shownCols().map(c=>c.k));
-  curForm=null;modal(`<h2>Export with chosen columns</h2><p class="mut sm">Exports the ${trackRows().length} rows currently shown.</p><div class="chk">${S.prefs.colOrder.map(k=>`<label><input type="checkbox" class="xc" value="${k}" ${sh.has(k)?'checked':''}>${esc(COLBY[k].l)}</label>`).join('')}</div><div class="fa"><button class="btn" data-a="close">Cancel</button><button class="btn p" id="xgo">Export</button></div>`);
-  $('#xgo').onclick=()=>{const ks=[...document.querySelectorAll('.xc:checked')].map(x=>x.value);if(!ks.length){toast('Choose at least one column');return}closeModal();exportRows(ks.map(k=>COLBY[k]),trackRows(),'tickets')};
+const allCols=()=>S.prefs.colOrder.map(k=>COLBY[k]).filter(Boolean);
+const viewBit=()=>fileBit(curView().name)||'tickets';
+/* Saved exports: a name plus columns in file order. Kept with your settings, so they follow your account */
+const expBy=id=>S.prefs.exports.find(x=>x.id===id);
+function runExport(id){
+  const x=expBy(id);if(!x)return;const cols=x.cols.map(k=>COLBY[k]).filter(Boolean);
+  if(!cols.length){toast('This saved export has no columns left. Edit it first.');return}
+  exportRows(cols,trackRows(),(fileBit(x.name)||'export')+'-'+viewBit());
+}
+function expMenu(el,id){
+  pop(`<button class="pi" data-a="expRun" data-id="${id}">Export now</button><button class="pi" data-a="expEdit" data-id="${id}">Edit or rename…</button><button class="pi" data-a="expDel" data-id="${id}" style="color:var(--red)">Delete</button>`,el.isConnected?el:$("[data-a=setMenu]"));
+}
+function exportChosen(editId){
+  const ed=editId?expBy(editId):null;let sel=ed?ed.cols.filter(k=>COLBY[k]):['ref','title'],drag=null,over=null;
+  const n=trackRows().length,flt=Object.keys(colF).length||F.t.q.trim()||F.t.client;
+  curForm=null;modal(`<h2>${ed?`Edit saved export “${esc(ed.name)}”`:'Export CSV with chosen columns'}</h2>
+  <p class="mut" style="margin:0 0 12px">${plural(n,'row')} from “${esc(curView().name)}”${flt?', with your filters':''}. Tick the columns you want, then set their order.</p>
+  <div class="xp"><div><div class="xh"><b>Columns</b><button type="button" class="btn s" id="xall">Select all</button><button type="button" class="btn s" id="xnone">Clear</button></div>
+   <div class="xl" id="xcols">${allCols().map(c=>`<label><input type="checkbox" value="${c.k}">${esc(c.l)}</label>`).join('')}</div></div>
+  <div><div class="xh"><b>Order in the file</b><span class="sm mut">drag, or use ↑ ↓</span></div><ol class="xl" id="xord"></ol></div></div>
+  <form id="xsave" class="xs" ${ed?'':'hidden'}><input id="xname" maxlength="60" aria-label="Name for this export" placeholder="Name, e.g. Weekly client report" value="${esc(ed?.name||'')}"><button class="btn ${ed?'p':''}" id="xok">${ed?'Save changes':'Save'}</button></form>
+  <div class="late" id="xerr" role="alert"></div>
+  <div class="fa">${ed?'':'<button type="button" class="btn" id="xkeep" style="margin-right:auto">Save this configuration</button>'}<button type="button" class="btn" data-a="close">Cancel</button><button type="button" class="btn ${ed?'':'p'}" id="xgo">Export</button></div>`);
+  $('#modal .box').classList.add('wide');
+  const err=m=>{$('#xerr').textContent=m||''},ord=$('#xord');let rep='';
+  const draw=()=>{
+    document.querySelectorAll('#xcols input').forEach(i=>i.checked=sel.includes(i.value));
+    ord.innerHTML=sel.map((k,i)=>{const l=esc(COLBY[k].l);return `<li draggable="true" data-k="${k}"><i>${i+1}</i><span>${l}</span><button type="button" data-mv="-1" aria-label="Move ${l} up" ${i?'':'disabled'}>↑</button><button type="button" data-mv="1" aria-label="Move ${l} down" ${i<sel.length-1?'':'disabled'}>↓</button><button type="button" data-rm aria-label="Remove ${l}">✕</button></li>`}).join('')||'<li class="mut">Tick a column to add it here.</li>';
+  };
+  draw();
+  $('#xcols').onchange=e=>{const k=e.target.value;sel=sel.filter(x=>x!==k);if(e.target.checked)sel.push(k);err();draw()};
+  $('#xall').onclick=()=>{sel=[...sel,...allCols().map(c=>c.k).filter(k=>!sel.includes(k))];err();draw()};
+  $('#xnone').onclick=()=>{sel=[];draw()};
+  ord.onclick=e=>{const b=e.target.closest('button'),li=e.target.closest('li[data-k]');if(!b||!li)return;const k=li.dataset.k,i=sel.indexOf(k);
+    if('rm' in b.dataset){sel.splice(i,1);draw();return}
+    const j=i+ +b.dataset.mv;sel.splice(i,1);sel.splice(j,0,k);draw();
+    const r=ord.querySelector(`[data-k="${k}"]`);(r.querySelector(`[data-mv="${b.dataset.mv}"]:not([disabled])`)||r.querySelector('[data-mv]:not([disabled])'))?.focus()};
+  const mark=()=>ord.querySelectorAll('.dt,.db').forEach(x=>x.classList.remove('dt','db'));
+  ord.ondragstart=e=>{const li=e.target.closest?.('li[data-k]');if(!li)return;drag=li.dataset.k;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',drag)};
+  ord.ondragover=e=>{const li=e.target.closest('li[data-k]');if(!drag||!li)return;e.preventDefault();const r=li.getBoundingClientRect();over={k:li.dataset.k,after:e.clientY>r.top+r.height/2};mark();if(over.k!==drag)li.classList.add(over.after?'db':'dt')};
+  ord.ondrop=e=>{e.preventDefault();if(!drag||!over||over.k===drag)return;sel=sel.filter(k=>k!==drag);sel.splice(sel.indexOf(over.k)+(over.after?1:0),0,drag);drag=over=null;draw()};
+  ord.ondragend=()=>{drag=over=null;mark()};
+  $('#xgo').onclick=()=>{if(!sel.length){err('Tick at least one column to export.');return}const c=sel.map(k=>COLBY[k]);closeModal();exportRows(c,trackRows(),(ed?(fileBit(ed.name)||'export')+'-':'')+viewBit())};
+  if(!ed)$('#xkeep').onclick=e=>{$('#xsave').hidden=false;e.target.hidden=true;$('#xname').focus()};
+  $('#xname').oninput=()=>{rep='';err();$('#xok').textContent=ed?'Save changes':'Save'};
+  $('#xsave').onsubmit=e=>{
+    e.preventDefault();const name=$('#xname').value.trim();
+    if(!sel.length){err('Tick at least one column to save.');return}
+    if(!name){err('Give this export a name.');return}
+    const same=S.prefs.exports.find(x=>x.id!==ed?.id&&x.name.toLowerCase()===name.toLowerCase());
+    if(same&&ed){err(`There is already a saved export called “${same.name}”.`);return}
+    if(same&&rep!==same.id){rep=same.id;err(`“${same.name}” already exists. Press Replace to use these columns instead.`);$('#xok').textContent='Replace';return}
+    const t=ed||same;if(t){t.name=name;t.cols=[...sel]}else S.prefs.exports.push({id:uid(),name,cols:[...sel]});
+    save();closeModal();toast(ed?`Saved “${name}”`:`Saved “${name}”. Find it under Settings.`);
+  };
 }
 function tsettings(){
   const p=S.prefs;
@@ -934,8 +1001,14 @@ function showText(title,text,filename){
   modal(`<h2>${esc(title)}</h2><p class="mut sm">Direct download isn't available here, so copy the text below and save it as <b>${esc(filename)}</b>.</p><textarea class="code" id="out" readonly>${esc(text)}</textarea><div class="fa"><button class="btn" data-a="close">Close</button><button class="btn p" id="cp">Copy</button></div>`);
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){$('#out').select();toast('Press Ctrl+C to copy')}};
 }
-async function deliver(title,filename,text,mime){
-  try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename,data:new Blob([text],{type:mime})});toast('Saved '+filename);return}}catch(e){}
+async function deliver(title,filename,text,mime,msg){
+  const ok=msg||'Downloaded '+filename;
+  if(mime==='text/csv')text='\ufeff'+text;   // lets Excel read accents correctly
+  try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename,data:new Blob([text],{type:mime})});toast(ok);return}}catch(e){}
+  if(!window.claude)try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast(ok);return;
+  }catch(e){}
   showText(title,text,filename);
 }
 function parseCSV(t){
@@ -1108,9 +1181,13 @@ document.addEventListener('click',e=>{
    case 'delClient':{const n=S.tickets.filter(t=>t.clientId===id).length+S.comms.filter(c=>c.clientId===id).length;
      confirmBox(`Delete this client${n?` and its ${n} tickets/communication entries`:''}?`,()=>{S.tickets=S.tickets.filter(t=>t.clientId!==id);S.comms=S.comms.filter(c=>c.clientId!==id);S.clients=S.clients.filter(c=>c.id!==id);save();closeModal();render()});break}
    case 'clearSample':S={...S,clients:[],tickets:[],comms:[],tags:[],seq:0,sample:false};SEL.clear();DUP.clear();SELROW=null;save();render();toast('Sample data cleared');break;
-   case 'exportTickets':exportRows(COLS,trackRows(),'tickets');break;
+   case 'exportTickets':closePop();exportRows(allCols(),trackRows(),viewBit());break;
+   case 'expRun':closePop();runExport(id);break;
+   case 'expMenu':expMenu(el,id);break;
+   case 'expEdit':closePop();exportChosen(id);break;
+   case 'expDel':{const x=expBy(id);closePop();if(x)confirmBox(`Delete the saved export “${x.name}”? Your tickets are not affected.`,()=>{S.prefs.exports=S.prefs.exports.filter(y=>y.id!==id);save();closeModal();toast('Saved export deleted')});break}
    case 'exportChosen':closePop();exportChosen();break;
-   case 'expSel':exportRows(shownCols(),trackRows().filter(t=>SEL.has(t.id)),'tickets-selected');break;
+   case 'expSel':exportRows(shownCols(),trackRows().filter(t=>SEL.has(t.id)),'selected');break;
    case 'exportComms':deliver('Communication CSV','communication-'+today()+'.csv',toCSV(['Date','Channel','Physical','Direction','Client','Person','Subject','Summary','Ticket','Follow-up','Follow-up done'],filtC().map(c=>[c.date,KINDS[c.kind][1],PHYS.has(c.kind)?'Yes':'No',DIRS[c.dir],cn(c.clientId),c.person,c.subject,c.summary,tk(c.ticketId)?.ref||'',c.followUp,c.followUp?(c.done?'Yes':'No'):''])),'text/csv');break;
    case 'backup':backup();break;
    case 'hdGrab':closePop();hdGrab();break;
@@ -1152,7 +1229,7 @@ document.addEventListener('click',e=>{
    case 'tagDel':{const g=tagBy(id);S.tickets.forEach(t=>t.tags=(t.tags||[]).filter(x=>x!==id));S.tags=S.tags.filter(x=>x.id!==id);save();tsettings();if(view==='tickets')renderTList();toast(`Tag “${g.name}” deleted`);break}
   }
 });
-document.addEventListener('contextmenu',e=>{const b=e.target.closest('.tab2');if(b){e.preventDefault();tabMenu(b,b.dataset.id)}});
+document.addEventListener('contextmenu',e=>{const x=e.target.closest('[data-a=expRun]');if(x&&x.closest('.pr')){e.preventDefault();expMenu(x,x.dataset.id);return}const b=e.target.closest('.tab2');if(b){e.preventDefault();tabMenu(b,b.dataset.id)}});
 document.addEventListener('dblclick',e=>{
   const rz=e.target.closest('[data-rz]');if(rz){delete S.prefs.colW[rz.dataset.rz];save();renderTList();return}
   const td=e.target.closest('#tlist td[data-col]');if(td&&td.dataset.col!=='tags'&&!e.target.closest('a,button'))startEdit(td);
