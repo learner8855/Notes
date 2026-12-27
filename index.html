@@ -595,7 +595,7 @@ function vTickets(){
   const clientSel=`<select name="client" title="Client for new IDs">${S.clients.map(c=>`<option value="${c.id}" ${(F.t.client||S.clients[0]?.id)===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;
   return `<div class="head"><h1>Tickets</h1><span class="sub">Spreadsheet-style tracker for your helpdesk issues</span>
   <div class="r"><button class="btn p" data-a="newTicket">+ New ticket</button></div></div>
-  <form id="addids" class="addbar"><input name="ids" placeholder="Add issue IDs: paste one or many (398578, 401234 …)" autocomplete="off">${clientSel}<button class="btn p">Add</button><button type="button" class="btn" data-a="hdGrab" title="Fetch details for these issues from your helpdesk">🔄 Get from helpdesk</button></form>
+  <form id="addids" class="addbar"><input name="ids" placeholder="Add issue IDs: paste one or many (398578, 401234 …)" autocomplete="off">${clientSel}<button class="btn p">Add</button><button type="button" class="btn" data-a="hdGrab" title="Sync all tickets from your helpdesk (or only the IDs typed in the box)">🔄 Get from helpdesk</button></form>
   <div id="tbanner"></div>
   <div class="tabs2" id="ttabs"></div>
   <div class="tools">
@@ -1107,7 +1107,56 @@ bar.prepend(mk('Copy',async()=>{try{await navigator.clipboard.writeText(text);ms
 function copyText(text,okMsg){
   return navigator.clipboard.writeText(text).then(()=>toast(okMsg||'Copied')).catch(()=>{toast('Select the text and press Ctrl+C')});
 }
+/* ---------- one-click helpdesk sync (through /api/hdsync, read only) ---------- */
+const HDH=['id','reference no.','desc','project','organization','category','buildno','priority','assigned to','status','target delivery date','reported by','created on','servertype','repeated point id','reference issueid','dev responsibility','target dev date','zone patch','impl reference no','targated date from impl'];
+const HDCK='nt.hdck';let hdBusy=false;
 function hdGrab(){
+  if(!SBUSER)return hdScript();
+  if(hdBusy)return;
+  const typed=(($('#addids [name=ids]')||{}).value||'').match(/\d{3,9}/g);
+  const ids=[...new Set(typed||S.tickets.map(t=>String(t.ref)).filter(r=>/^\d{3,9}$/.test(r)))];
+  if(!ids.length){toast('No issue IDs to sync');return}
+  if(!S.prefs.hdBase){toast('Set your helpdesk address in Settings first');return}
+  if(sessionStorage.getItem(HDCK))hdRun(ids,[],[]);else hdAsk(ids,[],[]);
+}
+function hdAsk(ids,got,failed,why){
+  curForm=null;
+  modal(`<h2>Sync with the helpdesk</h2>
+   ${why?`<p class="late">${esc(why)}</p>`:''}
+   <p class="mut sm">Paste your helpdesk session cookie to sync <b>${ids.length}</b> issue${ids.length===1?'':'s'}. It works like your password while it lasts, so never send it to anyone. It stays in this browser tab only and is not saved to your account.</p>
+   <p class="mut sm"><b>How to copy it (Chrome or Edge):</b> open the helpdesk, press F12, open the <b>Network</b> tab, reload the page, click the first request, and under <b>Request Headers</b> copy the whole <b>Cookie</b> value.</p>
+   <textarea class="code" id="hdck" placeholder="ASP.NET_SessionId=…; user=…" autocomplete="off" spellcheck="false"></textarea>
+   <div class="fa" style="justify-content:space-between"><button class="btn" id="hdold">Use the copy-paste script instead</button>
+    <span style="display:flex;gap:8px"><button class="btn" data-a="close">Cancel</button><button class="btn p" id="hdgo">Sync</button></span></div>`);
+  $('#hdck').focus();
+  $('#hdold').onclick=()=>hdScript();
+  $('#hdgo').onclick=()=>{const v=$('#hdck').value.trim();if(v.length<10){toast('Paste the cookie first');return}sessionStorage.setItem(HDCK,v);hdRun(ids,got,failed)};
+}
+async function hdRun(ids,got,failed){
+  hdBusy=true;curForm=null;
+  modal(`<h2>Syncing with the helpdesk</h2><p id="hdprog">Starting…</p><p class="mut sm">Keep this tab open. Your remarks and tags are not changed.</p><div class="fa"><button class="btn" data-a="close">Stop</button></div>`);
+  const mark=$('#hdprog'),total=got.length+failed.length+ids.length;let left=[...ids],stop='',expired=false;
+  try{
+    while(left.length&&mark.isConnected){
+      mark.textContent=`${got.length+failed.length} of ${total} read…`;
+      const batch=left.slice(0,8);
+      const {data}=await SB.auth.getSession();
+      const r=await fetch('/api/hdsync',{method:'POST',headers:{Authorization:'Bearer '+(data.session&&data.session.access_token),'Content-Type':'application/json'},body:JSON.stringify({cookie:sessionStorage.getItem(HDCK),base:S.prefs.hdBase,ids:batch})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){expired=!!j.expired;stop=j.error||('The sync server answered '+r.status);break}
+      got.push(...j.rows);failed.push(...j.failed);
+      if(j.expired){expired=true;const done=new Set([...j.rows.map(x=>x[0]),...j.failed.map(x=>x.id)]);left=left.filter(x=>!done.has(x));break}
+      left=left.slice(batch.length);
+    }
+  }catch(e){stop='Could not reach the sync server. Check your connection.'}
+  hdBusy=false;
+  if(!mark.isConnected){toast('Sync stopped. Nothing was changed.');return}
+  if(expired){sessionStorage.removeItem(HDCK);hdAsk(left,got,failed,'The helpdesk did not accept the cookie, or it has expired. Paste a fresh one.');return}
+  if(got.length)importRows([HDH,...got]);
+  if(stop||failed.length){curForm=null;modal(`<h2>Sync finished with problems</h2>${stop?`<p class="late">${esc(stop)}</p>`:''}<p>${got.length} of ${total} issues synced.</p>${failed.length?`<p class="mut sm">${failed.length} could not be read: ${esc(failed.slice(0,30).map(f=>f.id+' ('+f.why+')').join(', '))}${failed.length>30?' …':''}</p>`:''}<div class="fa"><button class="btn p" data-a="close">Close</button></div>`)}
+  else toast(`Synced ${got.length} issue${got.length===1?'':'s'} from the helpdesk`);
+}
+function hdScript(){
   const ids=[...new Set(trackRows().map(t=>String(t.ref)).filter(r=>/^\d+$/.test(r)))];
   curForm=null;
   modal(`<h2>Get issues from the helpdesk</h2>
@@ -1435,7 +1484,7 @@ async function afterLogin(user){
   $('.app').inert=false;
   loadViewState();render();
 }
-async function cloudOut(){clearTimeout(cloudTimer);if(cloudDirty)await cloudPush();await SB.auth.signOut();location.reload()}
+async function cloudOut(){clearTimeout(cloudTimer);if(cloudDirty)await cloudPush();await SB.auth.signOut();sessionStorage.removeItem('nt.hdck');location.reload()}
 async function bootCloud(){
   authUI('','load');
   try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>no(new Error('Could not load the sign-in library. Check your internet connection.'));document.head.appendChild(s)})}
