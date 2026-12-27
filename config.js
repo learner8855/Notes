@@ -10,6 +10,6 @@
  * NEVER put the "service_role" / "secret" key in this file.
  */
 window.CLIENTDESK_CONFIG = {
-  supabaseUrl: '',
-  supabaseKey: ''
+  supabaseUrl: 'https://tsqbxdjwopojgufwyyfq.supabase.co',
+  supabaseKey: 'sb_publishable_WKO7shb6lX2Ly1FYxloJaA_wIuPrpYi'
 };
