@@ -16,8 +16,6 @@ body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgro
 button,input,select,textarea{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
 .brand{font-weight:700;font-size:17px;padding:4px 10px 16px;display:flex;align-items:center;gap:8px}
-.brand i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
-.brand i:after{content:"";position:absolute;left:7px;top:6px;width:12px;height:8px;border:2px solid var(--acc-ink);border-top:0;border-radius:0 0 3px 3px}
 .nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;border:0;background:none;cursor:pointer;color:var(--mute);text-align:left;width:100%}
 .nav:hover{background:var(--grysoft)}
 .nav.on{background:var(--accsoft);color:var(--acc);font-weight:600}
@@ -189,8 +187,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 .app{display:block;min-height:100vh}
 .top{position:sticky;top:0;z-index:40;height:64px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 28px}
 .brand{padding:0;margin-right:18px;gap:10px;white-space:nowrap}
-.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#2f6fe0,#1b3f9c);flex:none}
-.brand i:after{left:10px;top:10px;width:14px;height:10px;border-color:#fff}
 .top nav{display:flex;gap:4px}
 .top .nav{width:auto;padding:9px 13px;font-weight:500;white-space:nowrap}
 .top .nav.on{font-weight:600}
@@ -221,19 +217,6 @@ h1{font-size:25px;letter-spacing:-.015em}
 .acc{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:6px;overflow-wrap:anywhere}
 .acc b{display:block}
 html:has(#auth){overflow:hidden}
-#auth{position:fixed;inset:0;z-index:200;background:var(--bg);overflow:auto;display:flex;flex-direction:column}
-#auth .top{flex:none;position:static}
-.au{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.au-l{background:linear-gradient(160deg,#2359c4 0%,#17397f 48%,#0d1f47 100%);color:#fff;padding:48px clamp(28px,6vw,88px);display:flex;flex-direction:column;justify-content:center}
-.au-l h2{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.02em;margin:0 0 16px;max-width:15em;text-wrap:balance}
-.au-l>p{font-size:17px;line-height:1.55;color:#cfdcf7;margin:0 0 32px;max-width:32em}
-.au-l ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
-.au-l li{display:flex;gap:14px;align-items:flex-start}
-.au-l li>span{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.13);display:grid;place-items:center;flex:none}
-.au-l li b{display:block;font-size:15.5px}.au-l li div{color:#cfdcf7;max-width:30em}.au-l li b{color:#fff}
-.au-r{display:flex;align-items:center;justify-content:center;padding:36px 24px}
-.au-c{width:100%;max-width:430px;padding:32px;border-radius:18px;box-shadow:0 20px 50px rgba(15,30,70,.12)}
-.au-c h1{margin:0 0 6px}.au-c .s{color:var(--mute);margin:0 0 22px;font-size:15px}
 .au-c label{display:block;font-weight:600;font-size:13.5px;margin:0 0 6px}
 .au-c .in{position:relative;margin-bottom:16px}
 .au-c input{width:100%;height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;font-size:15px}
@@ -245,20 +228,55 @@ html:has(#auth){overflow:hidden}
 .au-c .lk{border:0;background:none;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 0;margin-top:10px}
 .au-m{border-radius:10px;padding:10px 12px;margin:0 0 16px;background:var(--redsoft);color:var(--red)}
 .au-m.ok{background:var(--grnsoft);color:var(--grn)}.au-m:empty{display:none}
-.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:sp 0.8s linear infinite;margin:12px auto}
-@keyframes sp{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 @media(max-width:1180px){.sync{display:none}.top .nav .n{display:none}.top{padding:0 16px}.brand{margin-right:8px}}
 @media(max-width:1080px){
 .app>.top{height:auto;flex-wrap:wrap;padding:10px 14px;gap:8px}
 .app>.top nav{order:3;width:100%;overflow-x:auto}
 .app>.top nav .nav{flex:1;justify-content:center;padding:8px 10px}
 }
-@media(max-width:800px){
-.au{grid-template-columns:1fr}.au-l{display:none}.au-r{align-items:flex-start}
-}
-@media(max-width:520px){.app>.top nav svg{display:none}.brand{margin-right:0}.brand span{display:none}#auth .brand span{display:inline}.top select{max-width:120px}.au-c{padding:24px 20px}.au-r{padding:20px 14px}}
+@media(max-width:520px){.app>.top nav svg{display:none}.brand{margin-right:0}.brand span{display:none}#auth .brand span{display:inline}.top select{max-width:120px}}
+.brand svg{width:34px;height:34px;flex:none;display:block}
+#auth{position:fixed;inset:0;z-index:200;background:var(--panel);overflow:auto;--y:#ffd02e;--k:#1a2033}
+.lg-w{height:100%;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mute)}
+.lg-w svg{width:64px;height:64px;animation:lgp 1.4s ease-in-out infinite alternate}
+@keyframes lgp{to{transform:translateY(-8px) rotate(-4deg)}}
+.lg{min-height:100%;display:grid;grid-template-columns:minmax(360px,5fr) 7fr}
+.lg>.thm{position:absolute;right:26px;top:22px;z-index:2}
+.lg-a{display:flex;flex-direction:column;padding:24px clamp(24px,5vw,76px)}
+.lg-a .brand{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0}
+.lg-a .brand svg{width:40px;height:40px}
+.lg-f{margin:auto 0;padding:20px 0;width:100%;max-width:390px}
+.lg-f h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+#auth .thm .sun{background:var(--k);color:var(--y)}:root[data-theme=dark] #auth .thm .sun{background:none;color:var(--mute)}:root[data-theme=dark] #auth .thm .moon{background:var(--y);color:var(--k)}
+.lg-f .s{color:var(--mute);margin:0 0 24px;font-size:15px}
+#auth .au-c input{height:48px;border:1.5px solid var(--line);background:var(--bg)}
+#auth .au-c input:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 55%,transparent)}
+#auth .go{height:50px;background:var(--y);border-color:var(--y);color:var(--k);font-weight:700;margin-top:4px}
+#auth .lk{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+#auth :focus-visible{outline-color:var(--ink)}#auth input:focus-visible{outline:0}
+.lg-s{--sb:#ffd02e;--si:#1a2033;--sm:#5c4a06;--sc:#fff;--st:#1a2033;background:var(--sb);color:var(--si);display:flex;flex-direction:column;justify-content:center;padding:76px clamp(28px,5vw,84px) 36px;overflow:hidden}
+:root[data-theme=dark] .lg-s{--sb:#242c3f;--si:#f1f3f8;--sm:#aab4c8;--sc:#313b52;--st:#ffd02e}
+.lg-s h2{font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.06;margin:0 0 26px;max-width:13em;text-wrap:balance}
+.lg-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.lg-t b{font:700 22px ui-monospace,Menlo,Consolas,monospace}
+.lg-t span{font-weight:600}.lg-t small{color:var(--sm);font-size:12.5px}
+.lg-s ol{list-style:none;margin:0;padding:0;max-width:600px}
+.lg-s li{display:grid;grid-template-columns:78px 20px 1fr;align-items:center;min-height:50px;position:relative;opacity:0;animation:lgi .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--i)*.55s + .3s)}
+@keyframes lgi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lg-s li time{font-size:12.5px;color:var(--sm);font-variant-numeric:tabular-nums}
+.lg-s li:before{content:"";grid-column:2;grid-row:1;width:12px;height:12px;border-radius:50%;background:var(--sb);border:3px solid var(--st);justify-self:center;z-index:1}
+.lg-s li time{grid-column:1;grid-row:1}
+.lg-s li:not(:last-child):after{content:"";position:absolute;left:86.5px;top:50%;height:100%;width:3px;background:var(--st)}
+.lg-s .st{justify-self:start;margin-left:14px;font-weight:700;border:2px solid var(--st);border-radius:20px;padding:3px 13px;font-size:13.5px}
+.lg-s .st.f{background:var(--st);color:var(--sb)}
+.lg-s .say{justify-self:start;margin:5px 0 5px 14px;background:var(--sc);border-radius:4px 14px 14px 14px;padding:8px 14px;line-height:1.35}
+.lg-s .say b{font-size:12.5px;margin-right:6px}
+@media(max-height:620px){.lg-s{padding-top:64px;padding-bottom:20px}.lg-s h2{margin-bottom:14px}.lg-s li{min-height:42px}.lg-s .say{padding:5px 12px;margin-top:3px;margin-bottom:3px}.lg-f h1{font-size:29px}.lg-f .s{margin-bottom:16px}.lg-f{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){.lg-s li{animation:none;opacity:1}.lg-w svg{animation:none}}
+@media(max-width:860px){.lg{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lg-s{order:-1;padding:74px 24px 22px}.lg-s h2{margin:0;font-size:27px}.lg-t,.lg-s ol{display:none}.lg-a{padding:12px 24px 28px}.lg-a .brand{position:absolute;top:18px;left:24px}.lg-f{margin:0 auto}
+:root:not([data-theme=dark]) .lg-a .brand{color:#1a2033}:root:not([data-theme=dark]) .lg-a .brand svg path:first-child{fill:#fff}:root:not([data-theme=dark]) .lg-a .brand svg path:nth-child(2){fill:#c9cedb}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23ffd02e' d='M7 2h20a4 4 0 014 4v16L21 32H7a4 4 0 01-4-4V6a4 4 0 014-4z'/%3E%3Cpath fill='%23d99a00' d='M31 22h-7a3 3 0 00-3 3v7z'/%3E%3Cpath fill='none' stroke='%231a2033' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M11.5 20V9l10 10.5V9'/%3E%3C/svg%3E">
 <script>(()=>{let t=null;try{t=localStorage.getItem('clientdesk.theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'})()</script>
 <script src="config.js"></script>
 </head>
@@ -416,6 +434,7 @@ loadViewState();
 /* ---------- UI shell ---------- */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
 const IC={dash:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',tickets:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 10h17M3.5 14.5h17M9 5v14"/>',comms:'<path d="M20 5H4v11h4v4l5-4h7z"/>',clients:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.6-6 6-6s6 2.4 6 6M16 5.2a3 3 0 010 5.6M18 14.6c1.9.8 3 2.7 3 5.4"/>',user:'<circle cx="12" cy="8" r="3.8"/><path d="M5 20c0-3.8 3-6 7-6s7 2.2 7 6"/>',out:'<path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4"/>',sun:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.600L7 7M17 17l1.4 1.400M5.6 18.400L7 17M17 7l1.4-1.4"/>',moon:'<path d="M19.5 14.500A8 8 0 019.5 4.500a8 8 0 1010 10z"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',alert:'<path d="M12 4l9 16H3zM12 10v4M12 17v.1"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'};
+const LOGO='<svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#ffd02e" d="M7 2h20a4 4 0 014 4v16L21 32H7a4 4 0 01-4-4V6a4 4 0 014-4z"/><path fill="#d99a00" d="M31 22h-7a3 3 0 00-3 3v7z"/><path fill="none" stroke="#1a2033" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M11.5 20V9l10 10.5V9"/></svg>';
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 /* Day / night: follows the device until the user picks one; the choice is remembered on this device */
 const isDark=()=>document.documentElement.dataset.theme==='dark';
@@ -428,7 +447,7 @@ function renderSide(){
   if(F.t.client&&!cl(F.t.client))setClient('');
   const openN=S.tickets.filter(t=>isOpen(t)&&inClient(t)).length,fu=S.comms.filter(c=>c.followUp&&!c.done&&inClient(c)).length;
   const nav=[['dash','Dashboard',''],['tickets','Tickets',openN],['comms','Communication',fu||''],['clients','Clients','']];
-  $('#side').innerHTML=`<div class="brand"><i></i><span>Noteit</span></div><nav aria-label="Main">`+
+  $('#side').innerHTML=`<div class="brand">${LOGO}<span>Noteit</span></div><nav aria-label="Main">`+
     nav.map(([k,l,n])=>`<button class="nav ${view===k?'on':''}" ${view===k?'aria-current="page"':''} data-a="nav" data-id="${k}">${ic(k)}${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')+`</nav><div class="end">`+
     (CLOUD&&SBUSER?`<span class="sync" id="cstat">${esc(CST)}</span>`:'')+
     `<select id="gclient" aria-label="Client" title="Show one client everywhere"><option value="">All clients</option>${S.clients.map(c=>`<option value="${c.id}" ${F.t.client===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
@@ -1267,21 +1286,21 @@ function authUI(msg,mode='in',ok=false,email){
   if(email===undefined)email=document.getElementById('aem')?.value||'';
   if(!a){a=document.createElement('div');a.id='auth';document.body.appendChild(a)}
   $('.app').inert=true;
+  if(mode==='load'){a.innerHTML=`<div class="lg-w" role="status">${LOGO}Opening your workspace…</div>`;return}
   const m=`<div class="au-m ${ok?'ok':''}" id="aerr" role="${ok?'status':'alert'}">${esc(msg||'')}</div>`;
   const em=`<label for="aem">Email</label><div class="in"><input type="email" id="aem" required autocomplete="username" placeholder="you@example.com" value="${esc(email)}"></div>`;
   const go=t=>`<button class="btn p go" type="submit">${t}</button>`;
   const body={
-    load:`<div class="spin"></div><p class="s" style="text-align:center;margin:0" role="status">Opening your workspace…</p>`,
     fail:`<h1>Can’t open sign-in</h1><p class="s">Something needed for sign-in didn’t load.</p>${m}<button class="btn p go" type="button" data-a="reload">Try again</button>`,
-    in:`<h1>Welcome back</h1><p class="s">Sign in to your workspace.</p>${m}<form id="authf">${em}${pwField('apw','Password','current-password')}${go('Sign in')}<button type="button" class="lk" data-a="forgot">Forgot password?</button></form>`,
+    in:`<h1>Pick up where you left off.</h1><p class="s">Sign in to your tickets and client notes.</p>${m}<form id="authf">${em}${pwField('apw','Password','current-password')}${go('Sign in')}<button type="button" class="lk" data-a="forgot">Forgot password?</button></form>`,
     reset:`<h1>Reset your password</h1><p class="s">We’ll email you a link to choose a new one.</p>${m}<form id="authf">${em}${go('Send reset link')}<button type="button" class="lk" data-a="toSignin">Back to sign in</button></form>`,
     new:`<h1>Choose a new password</h1><p class="s">Use at least 8 characters.</p>${m}<form id="authf">${pwField('apw','New password','new-password')}${go('Save password')}</form>`
   }[mode];
-  const pt=(i,t,d)=>`<li><span>${ic(i)}</span><div><b>${t}</b>${d}</div></li>`;
-  a.innerHTML=`<header class="top"><div class="brand"><i></i><span>Noteit</span></div><div class="end">${themeBtn()}</div></header>
-  <div class="au"><section class="au-l"><h2>Every ticket and client conversation, in one place.</h2><p>Follow helpdesk issues from first report to live, and keep a record of what was agreed with each client.</p>
-  <ul>${pt('tickets','Ticket tracker','Filter, tag and age your issue IDs in one table.')}${pt('comms','Communication log','Emails, calls, meetings and letters, linked to tickets.')}${pt('bell','Follow-ups','See what you promised and when it is due.')}</ul></section>
-  <section class="au-r"><div class="card au-c">${body}</div></section></div>`;
+  const ev=(i,t,h)=>`<li style="--i:${i}"><time>${t}</time>${h}</li>`,st=(n,f)=>`<span class="st ${f?'f':''}">${n}</span>`,say=(w,x)=>`<span class="say"><b>${w}</b>${x}</span>`;
+  if(!a.querySelector('.lg'))a.innerHTML=`<div class="lg">${themeBtn()}<section class="lg-a"><div class="brand">${LOGO}<span>Noteit</span></div><div class="lg-f au-c"></div></section>
+  <section class="lg-s"><h2>The ticket, and everything said about it.</h2><div class="lg-t"><b>1001</b><span>Checkout fails with a gift card</span><small>Example ticket</small></div>
+  <ol>${ev(0,'Mon 9:15',say('Client email','It’s blocking orders. When will it be fixed?'))}${ev(1,'Mon 11:40',st('Under Development'))}${ev(2,'Wed 16:00',say('Call','Agreed: the fix goes out on Friday.'))}${ev(3,'Thu 17:20',st('QA Complete'))}${ev(4,'Fri 10:05',st('Deployed on Live',1))}${ev(5,'Fri 10:30',say('Follow-up','Client confirmed. Done.'))}</ol></section></div>`;
+  a.querySelector('.lg-f').innerHTML=body;
   const f=document.getElementById('authf');if(!f)return;
   const first=f.querySelector('input');(first.value?f.querySelectorAll('input')[1]||first:first).focus();
   f.onsubmit=async ev=>{
