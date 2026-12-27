@@ -6,10 +6,10 @@
 <title>Noteit – Tickets & Communication Tracker</title>
 <meta name="claude:search" content="A consultant's workspace for tracking helpdesk tickets (bugs, development requests, support) and a log of client communication by email, phone, video call and in-person meetings. Has a dashboard, a spreadsheet-style ticket tracker with saved views, column filters, tags, ageing and priority colours, a communication timeline with follow-up reminders, client records, and CSV/JSON export. Light and dark themes, like a lightweight CRM or issue tracker.">
 <style>
-:root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#1c2330;--mute:#6b7585;--line:#e3e6ec;--acc:#4155d8;--acc-ink:#fff;--accsoft:#eceffd;
---red:#c8342b;--redsoft:#fdeceb;--amb:#a5660a;--ambsoft:#fff3dc;--grn:#1f7a4d;--grnsoft:#e4f5ec;--blu:#1f64b4;--blusoft:#e5f0fc;--pur:#7041b8;--pursoft:#f0e8fb;--gry:#5b6472;--grysoft:#eceef2;--sh:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.05)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#12151b;--panel:#1b2029;--ink:#e8ebf1;--mute:#98a2b3;--line:#2b3240;--acc:#7c8dff;--acc-ink:#0f1220;--accsoft:#252c4d;
---red:#ff8178;--redsoft:#3a1f1f;--amb:#f2b457;--ambsoft:#3a2d15;--grn:#5ed39a;--grnsoft:#173126;--blu:#6fb0f5;--blusoft:#17283d;--pur:#b794f0;--pursoft:#2a2040;--gry:#aab3c2;--grysoft:#262c38;--sh:0 1px 2px rgba(0,0,0,.4)}
+:root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#1c2330;--mute:#6b7585;--line:#e3e6ec;--acc:#1a2033;--acc-ink:#ffd02e;--accsoft:#fff0b3;
+--red:#c8342b;--redsoft:#fdeceb;--amb:#a84a08;--ambsoft:#ffe9d9;--grn:#1f7a4d;--grnsoft:#e4f5ec;--blu:#1f64b4;--blusoft:#e5f0fc;--pur:#7041b8;--pursoft:#f0e8fb;--gry:#5b6472;--grysoft:#eceef2;--sh:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.05)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141926;--panel:#1d2435;--ink:#eef0f6;--mute:#a3aec2;--line:#323c53;--acc:#ffd02e;--acc-ink:#1a2033;--accsoft:#3a3829;
+--red:#ff8178;--redsoft:#3a1f1f;--amb:#ffa468;--ambsoft:#43291b;--grn:#5ed39a;--grnsoft:#173126;--blu:#6fb0f5;--blusoft:#17283d;--pur:#b794f0;--pursoft:#2a2040;--gry:#b4bed0;--grysoft:#2a3348;--sh:0 1px 2px rgba(0,0,0,.4)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -140,7 +140,7 @@ table.t2{table-layout:fixed;border-collapse:separate;border-spacing:0;width:auto
 .t2 td{padding:8px 12px;border-bottom:1px solid var(--line);background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--panel);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
 .t2 td.wr{white-space:normal;word-break:break-word;max-height:60px}
 .t2 tbody tr:hover td{filter:brightness(.97)}
-.t2 tr.sel td{background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),var(--accsoft)}
+.t2 tr.sel td{background:linear-gradient(var(--tint,transparent),var(--tint,transparent)),color-mix(in srgb,var(--ink) 17%,var(--panel))}
 .t2 td.cs{outline:2px solid var(--acc);outline-offset:-2px}
 .t2 .fz{position:sticky;z-index:2}
 .t2 th.fz{z-index:5}
@@ -247,7 +247,6 @@ html:has(#auth){overflow:hidden}
 .lg-a .brand svg{width:40px;height:40px}
 .lg-f{margin:auto 0;padding:20px 0;width:100%;max-width:390px}
 .lg-f h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px;text-wrap:balance}
-#auth .thm .sun{background:var(--k);color:var(--y)}:root[data-theme=dark] #auth .thm .sun{background:none;color:var(--mute)}:root[data-theme=dark] #auth .thm .moon{background:var(--y);color:var(--k)}
 .lg-f .s{color:var(--mute);margin:0 0 24px;font-size:15px}
 #auth .au-c input{height:48px;border:1.5px solid var(--line);background:var(--bg)}
 #auth .au-c input:focus{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 55%,transparent)}
@@ -255,7 +254,7 @@ html:has(#auth){overflow:hidden}
 #auth .lk{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 #auth :focus-visible{outline-color:var(--ink)}#auth input:focus-visible{outline:0}
 .lg-s{--sb:#ffd02e;--si:#1a2033;--sm:#5c4a06;--sc:#fff;--st:#1a2033;background:var(--sb);color:var(--si);display:flex;flex-direction:column;justify-content:center;padding:76px clamp(28px,5vw,84px) 36px;overflow:hidden}
-:root[data-theme=dark] .lg-s{--sb:#242c3f;--si:#f1f3f8;--sm:#aab4c8;--sc:#313b52;--st:#ffd02e}
+:root[data-theme=dark] .lg-s{--sb:#28324a;--si:#f1f3f8;--sm:#aab4c8;--sc:#313b52;--st:#ffd02e}
 .lg-s h2{font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.06;margin:0 0 26px;max-width:13em;text-wrap:balance}
 .lg-t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .lg-t b{font:700 22px ui-monospace,Menlo,Consolas,monospace}
@@ -275,6 +274,24 @@ html:has(#auth){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.lg-s li{animation:none;opacity:1}.lg-w svg{animation:none}}
 @media(max-width:860px){.lg{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lg-s{order:-1;padding:74px 24px 22px}.lg-s h2{margin:0;font-size:27px}.lg-t,.lg-s ol{display:none}.lg-a{padding:12px 24px 28px}.lg-a .brand{position:absolute;top:18px;left:24px}.lg-f{margin:0 auto}
 :root:not([data-theme=dark]) .lg-a .brand{color:#1a2033}:root:not([data-theme=dark]) .lg-a .brand svg path:first-child{fill:#fff}:root:not([data-theme=dark]) .lg-a .brand svg path:nth-child(2){fill:#c9cedb}}
+/* ---------- Noteit brand: note yellow and navy ---------- */
+:root{--y:#ffd02e;--k:#1a2033}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
+.btn.p{background:var(--y);border-color:var(--y);color:var(--k)}.btn.p:hover{filter:none;background:#f5c211;border-color:#f5c211}
+.thm .sun,:root[data-theme=dark] .thm .moon{background:var(--k);color:var(--y)}
+:root[data-theme=dark] .thm .moon{background:var(--y);color:var(--k)}:root[data-theme=dark] .thm .sun{background:none;color:var(--mute)}
+.app>.top .nav.on{background:var(--k);color:var(--y)}.app>.top .nav.on .n{background:rgba(255,255,255,.16);color:inherit}
+:root[data-theme=dark] .app>.top .nav.on{background:var(--y);color:var(--k)}:root[data-theme=dark] .app>.top .nav.on .n{background:rgba(26,32,51,.16)}
+.idpill{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.stat .si{background:var(--grysoft);color:var(--ink)}
+.qv div:first-child{box-shadow:inset 4px 0 var(--y)}
+:root:not([data-theme=dark]) .app>.top{background:var(--y);border-color:var(--y);color:var(--k)}
+:root:not([data-theme=dark]) .app>.top :is(.nav:not(.on),.sync){color:#3d3714}
+:root:not([data-theme=dark]) .app>.top .nav:not(.on):hover{background:rgba(26,32,51,.1);color:var(--k)}
+:root:not([data-theme=dark]) .app>.top .nav:not(.on) .n{background:rgba(26,32,51,.12);color:var(--k)}
+:root:not([data-theme=dark]) .app>.top :is(select,.ib,.thm){border-color:transparent;background-color:#fff;color:var(--k)}
+:root:not([data-theme=dark]) .app>.top .brand svg path:first-child{fill:#fff}:root:not([data-theme=dark]) .app>.top .brand svg path:nth-child(2){fill:#c9cedb}
+:root[data-theme=dark] #auth{background:var(--bg)}:root[data-theme=dark] #auth .au-c input{background:var(--panel)}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23ffd02e' d='M7 2h20a4 4 0 014 4v16L21 32H7a4 4 0 01-4-4V6a4 4 0 014-4z'/%3E%3Cpath fill='%23d99a00' d='M31 22h-7a3 3 0 00-3 3v7z'/%3E%3Cpath fill='none' stroke='%231a2033' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M11.5 20V9l10 10.5V9'/%3E%3C/svg%3E">
 <script>(()=>{let t=null;try{t=localStorage.getItem('clientdesk.theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'})()</script>
@@ -770,7 +787,7 @@ function tsettings(){
    <h5>Priority colours</h5><label class="pl"><label><input type="checkbox" data-p="rowTint" ${p.rowTint?'checked':''}> Tint each whole row by its priority</label></label>
    <div class="pcol" style="margin-top:6px">${PRIO.map(x=>`<label>${esc(x)} <input type="color" data-p="pc" data-k="${esc(x)}" value="${esc(p.prioColors[x])}"></label>`).join('')}<button class="btn s" data-a="pcReset">Reset colours</button></div>
    <h5>Tags</h5><p class="mut sm" style="margin:0 0 6px">Create your own tags, for example “Sales Order Automation”, and give each a colour. Pick them in the Tags column.</p>
-   <div class="pc"><input id="ntag" placeholder="New tag name"><input type="color" id="ntagc" value="#4155d8" style="flex:0 0 40px;padding:0"><button class="btn p" data-a="tagAdd">Add tag</button></div>
+   <div class="pc"><input id="ntag" placeholder="New tag name"><input type="color" id="ntagc" value="#3b82f6" style="flex:0 0 40px;padding:0"><button class="btn p" data-a="tagAdd">Add tag</button></div>
    ${S.tags.map(g=>`<div class="tg"><input type="color" data-p="tagc" data-id="${g.id}" value="${esc(g.color)}"><input type="text" data-p="tagn" data-id="${g.id}" value="${esc(g.name)}"><span class="sm mut">used on ${S.tickets.filter(t=>(t.tags||[]).includes(g.id)).length}</span><button class="btn s d" data-a="tagDel" data-id="${g.id}">Delete</button></div>`).join('')||'<div class="sm mut">No tags yet. Add your first one above.</div>'}
    <div class="fa"><button class="btn p" data-a="close">Done</button></div>`,'');
   $('.box').classList.add('wide');
@@ -1131,7 +1148,7 @@ document.addEventListener('click',e=>{
      confirmBox(`Delete ${rm.length} duplicate row${rm.length===1?'':'s'}? The first copy of each is kept.`,()=>{const s=new Set(rm);S.comms.forEach(c=>{if(s.has(c.ticketId))c.ticketId=''});S.tickets=S.tickets.filter(t=>!s.has(t.id));DUP=new Set();save();closeModal();render()});break}
    case 'tsettings':closePop();tsettings();break;
    case 'pcReset':S.prefs.prioColors=PDEF().prioColors;save();tsettings();renderTList();break;
-   case 'tagAdd':{const n=$('#ntag').value.trim();if(!n)return;S.tags.push({id:uid(),name:n,color:hexOK($('#ntagc').value)?$('#ntagc').value:'#4155d8'});save();tsettings();if(view==='tickets')renderTList();break}
+   case 'tagAdd':{const n=$('#ntag').value.trim();if(!n)return;S.tags.push({id:uid(),name:n,color:hexOK($('#ntagc').value)?$('#ntagc').value:'#3b82f6'});save();tsettings();if(view==='tickets')renderTList();break}
    case 'tagDel':{const g=tagBy(id);S.tickets.forEach(t=>t.tags=(t.tags||[]).filter(x=>x!==id));S.tags=S.tags.filter(x=>x.id!==id);save();tsettings();if(view==='tickets')renderTList();toast(`Tag “${g.name}” deleted`);break}
   }
 });
