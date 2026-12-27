@@ -1,4 +1,4 @@
-# ClientDesk
+# Noteit
 
 A single-file web app for consultants who handle client helpdesk tickets and day-to-day client communication in one place.
 
@@ -35,7 +35,7 @@ Any static host works (GitHub Pages, Netlify, an internal web server). With GitH
 
 1. **Add IDs** – paste one or many issue IDs in the box at the top of Tickets and press *Add*; then double-click cells to fill in details.
 2. **Import a file** – *Backup / Import → CSV or Excel file*. Recognised columns include `id`, `desc`, `reported on`, `reported by`, `project`, `organization`, `category`, `priority`, `assigned to`, `status`, `ServerType`, `Reference IssueID`, `Dev Responsibility`, `Target Delivery Date`, `Zone Patch` and more. Existing IDs are updated; your own tags and remarks are kept. (Reading `.xlsx` loads the SheetJS library from cdnjs the first time.)
-3. **Helpdesk grabber** – *Tickets → Get from helpdesk*. It hands you a small script (`tools/helpdesk-grabber.js` is the readable version) to run on your helpdesk page while signed in. It reads each issue page in your own browser session and copies the details to your clipboard; paste them back into ClientDesk. **No helpdesk login, cookie or password is ever stored or sent anywhere.**
+3. **Helpdesk grabber** – *Tickets → Get from helpdesk*. It hands you a small script (`tools/helpdesk-grabber.js` is the readable version) to run on your helpdesk page while signed in. It reads each issue page in your own browser session and copies the details to your clipboard; paste them back into Noteit. **No helpdesk login, cookie or password is ever stored or sent anywhere.**
 
 The grabber expects a BugTracker.NET-style issue page (`/edit_bug.aspx?id=…` with form ids such as `short_desc`, `project`, `status`). If your helpdesk differs, edit the `val(d, '…')` ids in the script and in the `GRAB` constant in `index.html`.
 

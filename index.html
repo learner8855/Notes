@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClientDesk – Tickets & Communication Tracker</title>
+<title>Noteit – Tickets & Communication Tracker</title>
 <meta name="claude:search" content="A consultant's workspace for tracking helpdesk tickets (bugs, development requests, support) and a log of client communication by email, phone, video call and in-person meetings. Has a dashboard, a spreadsheet-style ticket tracker with saved views, column filters, tags, ageing and priority colours, a communication timeline with follow-up reminders, client records, and CSV/JSON export. Light and dark themes, like a lightweight CRM or issue tracker.">
 <style>
 :root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--ink:#1c2330;--mute:#6b7585;--line:#e3e6ec;--acc:#4155d8;--acc-ink:#fff;--accsoft:#eceffd;
@@ -428,7 +428,7 @@ function renderSide(){
   if(F.t.client&&!cl(F.t.client))setClient('');
   const openN=S.tickets.filter(t=>isOpen(t)&&inClient(t)).length,fu=S.comms.filter(c=>c.followUp&&!c.done&&inClient(c)).length;
   const nav=[['dash','Dashboard',''],['tickets','Tickets',openN],['comms','Communication',fu||''],['clients','Clients','']];
-  $('#side').innerHTML=`<div class="brand"><i></i><span>ClientDesk</span></div><nav aria-label="Main">`+
+  $('#side').innerHTML=`<div class="brand"><i></i><span>Noteit</span></div><nav aria-label="Main">`+
     nav.map(([k,l,n])=>`<button class="nav ${view===k?'on':''}" ${view===k?'aria-current="page"':''} data-a="nav" data-id="${k}">${ic(k)}${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')+`</nav><div class="end">`+
     (CLOUD&&SBUSER?`<span class="sync" id="cstat">${esc(CST)}</span>`:'')+
     `<select id="gclient" aria-label="Client" title="Show one client everywhere"><option value="">All clients</option>${S.clients.map(c=>`<option value="${c.id}" ${F.t.client===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
@@ -981,9 +981,9 @@ const w=async()=>{while(next<ids.length)await one(ids[next++]);};
 await Promise.all([w(),w(),w()]);
 out.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));
 const text='CLIENTDESK-HD1\n'+JSON.stringify(out);
-msg.textContent='Done: '+out.length+' read'+(bad.length?', '+bad.length+' failed ('+bad.slice(0,8).join(', ')+') - are you signed in?':'')+'. Click Copy, then paste into ClientDesk.';
+msg.textContent='Done: '+out.length+' read'+(bad.length?', '+bad.length+' failed ('+bad.slice(0,8).join(', ')+') - are you signed in?':'')+'. Click Copy, then paste into Noteit.';
 ta.value=text;ta.style.display='block';
-bar.prepend(mk('Copy',async()=>{try{await navigator.clipboard.writeText(text);msg.textContent='Copied! Paste it into ClientDesk.';}catch(e){ta.select();document.execCommand('copy');msg.textContent='Copied (or press Ctrl+C). Paste it into ClientDesk.';}}));
+bar.prepend(mk('Copy',async()=>{try{await navigator.clipboard.writeText(text);msg.textContent='Copied! Paste it into Noteit.';}catch(e){ta.select();document.execCommand('copy');msg.textContent='Copied (or press Ctrl+C). Paste it into Noteit.';}}));
 })();`.replace(/\s*\n\s*/g,' ');
 function copyText(text,okMsg){
   return navigator.clipboard.writeText(text).then(()=>toast(okMsg||'Copied')).catch(()=>{toast('Select the text and press Ctrl+C')});
@@ -994,7 +994,7 @@ function hdGrab(){
   modal(`<h2>Get issues from the helpdesk</h2>
    <p class="mut sm">This reads the issue pages in <b>your own signed-in browser</b>, so no helpdesk login or cookie is stored anywhere. It fills in status, assignee, dev responsibility, zone patch, target dates, server type, build and more — and updates tickets you already track.</p>
    <h5>Step 1 · Copy the script (one time)</h5>
-   <p class="mut sm" style="margin:0 0 6px">Either save it as a bookmark (new bookmark → paste this as the URL, name it “Grab for ClientDesk”), or paste it into the helpdesk page's console (F12 → Console).</p>
+   <p class="mut sm" style="margin:0 0 6px">Either save it as a bookmark (new bookmark → paste this as the URL, name it “Grab for Noteit”), or paste it into the helpdesk page's console (F12 → Console).</p>
    <textarea class="code" id="gsrc" readonly style="min-height:70px"></textarea>
    <div class="fa" style="margin-top:6px"><button class="btn" id="gcp">Copy script</button></div>
    <h5>Step 2 · Run it on the helpdesk page</h5>
@@ -1030,8 +1030,8 @@ function backup(){
    <label class="f">Choose a backup file<input type="file" id="imf" accept=".json,application/json"></label>
    <label class="f" style="margin-top:10px">…or paste backup JSON<textarea class="code" id="imt" placeholder="Paste JSON here"></textarea></label>
    <div class="fa"><button class="btn" data-a="close">Close</button><button class="btn d" id="imp">Restore (replaces current data)</button></div>`);
-  $('#dl').onclick=()=>deliver('Backup',`clientdesk-backup-${today()}.json`,json,'application/json');
-  $('#cpj').onclick=async()=>{try{await navigator.clipboard.writeText(json);toast('Copied to clipboard')}catch(e){showText('Backup JSON',json,'clientdesk-backup.json')}};
+  $('#dl').onclick=()=>deliver('Backup',`noteit-backup-${today()}.json`,json,'application/json');
+  $('#cpj').onclick=async()=>{try{await navigator.clipboard.writeText(json);toast('Copied to clipboard')}catch(e){showText('Backup JSON',json,'noteit-backup.json')}};
   $('#csvf').onchange=e=>{const f=e.target.files[0];if(!f)return;/\.xlsx?$/i.test(f.name)?importXlsx(f):f.text().then(importCSV)};
   $('#imf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('#imt').value=t})};
   $('#imp').onclick=()=>{
@@ -1278,7 +1278,7 @@ function authUI(msg,mode='in',ok=false,email){
     new:`<h1>Choose a new password</h1><p class="s">Use at least 8 characters.</p>${m}<form id="authf">${pwField('apw','New password','new-password')}${go('Save password')}</form>`
   }[mode];
   const pt=(i,t,d)=>`<li><span>${ic(i)}</span><div><b>${t}</b>${d}</div></li>`;
-  a.innerHTML=`<header class="top"><div class="brand"><i></i><span>ClientDesk</span></div><div class="end">${themeBtn()}</div></header>
+  a.innerHTML=`<header class="top"><div class="brand"><i></i><span>Noteit</span></div><div class="end">${themeBtn()}</div></header>
   <div class="au"><section class="au-l"><h2>Every ticket and client conversation, in one place.</h2><p>Follow helpdesk issues from first report to live, and keep a record of what was agreed with each client.</p>
   <ul>${pt('tickets','Ticket tracker','Filter, tag and age your issue IDs in one table.')}${pt('comms','Communication log','Emails, calls, meetings and letters, linked to tickets.')}${pt('bell','Follow-ups','See what you promised and when it is due.')}</ul></section>
   <section class="au-r"><div class="card au-c">${body}</div></section></div>`;

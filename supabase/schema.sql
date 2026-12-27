@@ -1,4 +1,4 @@
--- ClientDesk: one row of app data per signed-in user, locked to its owner.
+-- Noteit: one row of app data per signed-in user, locked to its owner.
 -- Run this once in Supabase: SQL Editor -> New query -> paste -> Run.
 
 create table if not exists public.app_state (

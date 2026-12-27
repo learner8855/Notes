@@ -1,5 +1,5 @@
 /*
- * ClientDesk cloud settings.
+ * Noteit cloud settings.
  *
  * Leave both values empty to run in local mode (data stays in this browser only).
  * Fill them in with your Supabase project's URL and "anon" / "publishable" key to turn on

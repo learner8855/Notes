@@ -1,6 +1,6 @@
 # Cloud setup (sign-in + your data in the cloud)
 
-ClientDesk is a static page. For a login and shared storage it uses [Supabase](https://supabase.com) (free tier). Your data is one JSON document per user in a table protected by row-level security, so only the signed-in owner can read or write it.
+Noteit is a static page. For a login and shared storage it uses [Supabase](https://supabase.com) (free tier). Your data is one JSON document per user in a table protected by row-level security, so only the signed-in owner can read or write it.
 
 ## 1. Create the project
 1. Sign up at supabase.com and click **New project**. Pick a name, a strong database password (save it in a password manager) and a region near you.

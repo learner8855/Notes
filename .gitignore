@@ -1,5 +1,6 @@
 # Never commit real client data
 clientdesk-backup-*.json
+noteit-backup*.json
 tickets-*.csv
 communication-*.csv
 *.xlsx

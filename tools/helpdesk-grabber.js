@@ -1,12 +1,12 @@
 /*
- * ClientDesk helpdesk grabber (readable version)
+ * Noteit helpdesk grabber (readable version)
  *
  * Run this on your helpdesk page while signed in (browser console, or as a bookmarklet).
  * It reads each issue's edit page from YOUR signed-in browser session, so no login,
  * cookie or password is ever stored or sent anywhere. The result is copied to your
- * clipboard, and you paste it into ClientDesk (Tickets -> "Get from helpdesk" -> Step 3).
+ * clipboard, and you paste it into Noteit (Tickets -> "Get from helpdesk" -> Step 3).
  *
- * The same script, minified and prefixed with "javascript:", is built into ClientDesk
+ * The same script, minified and prefixed with "javascript:", is built into Noteit
  * (see the GRAB constant in index.html) so the app can hand it to you.
  *
  * Field ids below (short_desc, org, project, ...) match a BugTracker.NET-style helpdesk
@@ -92,10 +92,10 @@
   const text = 'CLIENTDESK-HD1\n' + JSON.stringify(out);
   msg.textContent = 'Done: ' + out.length + ' read' +
     (bad.length ? ', ' + bad.length + ' failed (' + bad.slice(0, 8).join(', ') + ') - are you signed in?' : '') +
-    '. Click Copy, then paste into ClientDesk.';
+    '. Click Copy, then paste into Noteit.';
   ta.value = text; ta.style.display = 'block';
   bar.prepend(mk('Copy', async () => {
-    try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied! Paste it into ClientDesk.'; }
-    catch (e) { ta.select(); document.execCommand('copy'); msg.textContent = 'Copied (or press Ctrl+C). Paste it into ClientDesk.'; }
+    try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied! Paste it into Noteit.'; }
+    catch (e) { ta.select(); document.execCommand('copy'); msg.textContent = 'Copied (or press Ctrl+C). Paste it into Noteit.'; }
   }));
 })();
