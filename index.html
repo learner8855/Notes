@@ -128,6 +128,22 @@ textarea.code{width:100%;min-height:150px;font:12px ui-monospace,Consolas,monosp
 .qv small{display:block;color:var(--mute);font-size:11.5px}
 button.stat{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 button.stat:hover{border-color:var(--acc)}
+.adm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0}
+.adm-col input[type=search]{width:100%;margin-bottom:6px}
+.adm-opts{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}
+.adm-opts label,.adm-on{display:flex;gap:8px;align-items:center;padding:3px 2px;font-size:13px}
+.adm-opts input,.adm-on input{width:auto}
+.adm-opts small{margin-left:auto}
+#member{padding:16px;max-width:1500px;margin:0 auto}
+.mem-h{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.mem-h>svg,.mem-h>img{width:32px;height:32px;flex:none}
+.mem-h b{font-size:18px}
+.mem-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.mem-t{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mem-w{overflow:auto;max-height:70vh;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.mem-tb{width:100%;border-collapse:collapse;font-size:13.5px}
+.mem-tb th,.mem-tb td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mem-tb th{position:sticky;top:0;background:var(--panel);color:var(--mute);font-weight:600;white-space:nowrap}
 .tcount{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px}
 .tcount b{font-variant-numeric:tabular-nums}
 .bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--accsoft);border:1px solid var(--acc);border-radius:12px;padding:8px 12px;margin-bottom:12px}
@@ -314,6 +330,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%23ffd02e' d='M7 2h20a4 4 0 014 4v16L21 32H7a4 4 0 01-4-4V6a4 4 0 014-4z'/%3E%3Cpath fill='%23d99a00' d='M31 22h-7a3 3 0 00-3 3v7z'/%3E%3Cpath fill='none' stroke='%231a2033' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M11.5 20V9l10 10.5V9'/%3E%3C/svg%3E">
 <script>(()=>{let t=null;try{t=localStorage.getItem('clientdesk.theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'})()</script>
 <script src="config.js"></script>
+<script src="admin.js"></script>
 </head>
 <body>
 <div class="app">
@@ -481,9 +498,9 @@ function setClient(id){F.t.client=F.c.client=id}
 function renderSide(){
   if(F.t.client&&!cl(F.t.client))setClient('');
   const openN=S.tickets.filter(t=>isOpen(t)&&inClient(t)).length,fu=S.comms.filter(c=>c.followUp&&!c.done&&inClient(c)).length;
-  const nav=[['dash','Dashboard',''],['tickets','Tickets',openN],['comms','Communication',fu||''],['clients','Clients','']];
+  const nav=[['dash','Dashboard',''],['tickets','Tickets',openN],['comms','Communication',fu||''],['clients','Clients',''],...(ROLE==='admin'?[['admin','Admin','']]:[])];
   $('#side').innerHTML=`<div class="brand">${LOGO}<span>Noteit</span></div><nav aria-label="Main">`+
-    nav.map(([k,l,n])=>`<button class="nav ${view===k?'on':''}" ${view===k?'aria-current="page"':''} data-a="nav" data-id="${k}">${ic(k)}${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')+`</nav><div class="end">`+
+    nav.map(([k,l,n])=>`<button class="nav ${view===k?'on':''}" ${view===k?'aria-current="page"':''} data-a="nav" data-id="${k}">${ic(k==='admin'?'clients':k)}${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')+`</nav><div class="end">`+
     (CLOUD&&SBUSER?`<span class="sync" id="cstat">${esc(CST)}</span>`:'')+
     `<select id="gclient" aria-label="Client" title="Show one client everywhere"><option value="">All clients</option>${S.clients.map(c=>`<option value="${c.id}" ${F.t.client===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
     <button class="ib" data-a="acct" aria-label="Account" title="Account">${ic('user')}</button>`+
@@ -501,7 +518,8 @@ function render(){
   const m=$('#main');
   const warn=(!persistOK?`<div class="banner">⚠️ Browser storage is unavailable, so changes will be lost when you close this page. Use Backup to copy your data.</div>`:'')+
     (S.sample?`<div class="banner">You're looking at sample data. <button class="btn s" data-a="clearSample">Clear sample data &amp; start fresh</button></div>`:'');
-  m.innerHTML=warn+({dash:vDash,tickets:vTickets,comms:vComms,clients:vClients})[view]();
+  m.innerHTML=warn+({dash:vDash,tickets:vTickets,comms:vComms,clients:vClients,admin:vAdmin})[view]();
+  if(view==='admin')adminLoad();
   if(view==='tickets'){renderTabs();renderTBanner();renderTList();renderQV(tk(SELROW))}
   if(view==='comms')renderCList();
 }
@@ -1421,7 +1439,7 @@ document.addEventListener('mousedown',e=>{const o=e.target.closest('.spo');if(o)
 /* ---------- Cloud sign-in and sync (Supabase). Active only when config.js has a URL and key ---------- */
 let SB=null,SBUSER=null,cloudTimer=null,cloudDirty=false,cloudBusy=false,CST='☁ Saved';
 function cloudStatus(t){CST=t;const e=document.getElementById('cstat');if(e)e.textContent=t}
-function cloudQueue(){if(!CLOUD||!SBUSER)return;cloudDirty=true;cloudStatus('Saving…');clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,900)}
+function cloudQueue(){if(!CLOUD||!SBUSER||ROLE==='member'||ROLE==='none')return;cloudDirty=true;cloudStatus('Saving…');clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,900)}
 async function cloudPush(){
   if(cloudBusy){cloudTimer=setTimeout(cloudPush,500);return}
   cloudBusy=true;cloudDirty=false;
@@ -1476,6 +1494,9 @@ function chPw(){
 }
 async function afterLogin(user){
   SBUSER=user;
+  try{ROLE=await myRole()}catch(e){SBUSER=null;authUI('Could not check your access: '+e.message);return}
+  if(ROLE==='member'){memberStart();return}
+  if(ROLE==='none'){noAccess();return}
   const r=await SB.from('app_state').select('data').maybeSingle();
   if(r.error){SBUSER=null;authUI('Could not load your data: '+r.error.message);return}
   if(r.data&&r.data.data&&Array.isArray(r.data.data.tickets)){S=r.data.data;fixS()}
