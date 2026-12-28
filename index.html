@@ -1213,7 +1213,7 @@ const mv=(arr,from,to)=>{const a=arr.indexOf(from),b=arr.indexOf(to);if(a<0||b<0
 document.addEventListener('click',e=>{
   if(e.target.tagName==='SELECT'&&!e.target.multiple&&!e.target.disabled&&!(SP&&SP.sel===e.target))openSP(e.target);
   if(!e.target.closest('#sp')&&e.target.tagName!=='SELECT')closeSP();
-  if(!e.target.closest('#pop')&&!e.target.closest('#sp')&&!e.target.closest('[data-keep]'))closePop();
+  if(!e.target.closest('#pop')&&!e.target.closest('#sp')&&!e.target.closest('[data-keep]')&&e.target.tagName!=='SELECT')closePop();
   if(e.target.classList.contains('ov'))return closeModal();
   const el=e.target.closest('[data-a]');
   if(!el){const td=e.target.closest('td[data-col]');if(td){selectCell(td);if(td.dataset.col==='tags')tagPop(td)}return}
