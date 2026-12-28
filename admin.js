@@ -55,8 +55,8 @@ function adminAdd() {
   curForm = null;
   modal(`<h2>New user</h2>
     <p class="mut sm">Enter their email and a temporary password, and share the password with them yourself. Leave the password empty if you already created the account in Supabase.</p>
-    <label for="adm-em">Email</label><input type="email" id="adm-em" autocomplete="off">
-    <label for="adm-pw">Temporary password (at least 8 characters)</label><input type="password" id="adm-pw" autocomplete="new-password">
+    <label class="adm-l" for="adm-em">Email</label><input type="email" id="adm-em" class="adm-i" placeholder="name@company.com" autocomplete="off">
+    <label class="adm-l" for="adm-pw">Temporary password (at least 8 characters)</label><input type="password" id="adm-pw" class="adm-i" autocomplete="new-password">
     <p class="late" id="adm-err" role="alert"></p>
     <div class="fa"><button class="btn" data-a="close">Cancel</button><button class="btn p" id="adm-go">Add user</button></div>`);
   $('#adm-em').focus();
@@ -100,7 +100,7 @@ function adminEdit(m) {
   modal(`<h2>${esc(d.email)}</h2>
     <p class="mut sm">Tick what this person may see. Several ticks in one column mean “any of these”; ticks in different columns must all match. Nothing ticked and no IDs means they see nothing.</p>
     <div class="adm-cols">${cols}</div>
-    <label for="adm-ids">Also show these issue IDs (paste any number)</label><textarea id="adm-ids" class="code" style="min-height:60px">${esc((d.ids || []).join(', '))}</textarea>
+    <label class="adm-l" for="adm-ids">Also show these issue IDs (paste any number)</label><textarea id="adm-ids" class="code adm-i" style="min-height:60px">${esc((d.ids || []).join(', '))}</textarea>
     <label class="adm-on"><input type="checkbox" id="adm-act" ${d.active ? 'checked' : ''}> This user can sign in and see issues</label>
     <p id="adm-sum" role="status"></p>
     <div class="fa"><button class="btn" data-a="close">Cancel</button><button class="btn p" id="adm-save">Save permissions</button></div>`);
