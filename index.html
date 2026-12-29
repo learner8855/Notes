@@ -593,8 +593,16 @@ function passColF(t){
   }
   return true;
 }
+const ORDERS={new:'Added to Noteit: newest first',old:'Added to Noteit: oldest first'};
+const order=()=>ORDERS[S.prefs.order]?S.prefs.order:'new';
+const addedAt=t=>(t.log&&t.log[0]&&t.log[0].t)||'';   // first log entry = when it entered Noteit
+function byAdded(a,b){
+  const d=addedAt(a).localeCompare(addedAt(b))||String(a.ref).localeCompare(String(b.ref),undefined,{numeric:true});
+  return order()==='old'?d:-d;                         // same moment (bulk import): by issue ID
+}
+document.addEventListener('change',e=>{if(e.target.id==='torder'){S.prefs.order=e.target.value;sortSt=null;save();renderTList()}});
 function trackRows(){
-  let r=viewRows().filter(passColF);
+  let r=viewRows().filter(passColF).sort(byAdded);
   if(sortSt&&COLBY[sortSt.k]){
     const c=COLBY[sortSt.k],d=sortSt.dir==='desc'?-1:1;
     r=[...r].sort((a,b)=>{const x=c.v(a),y=c.v(b);if(x===''&&y!=='')return 1;if(y===''&&x!=='')return -1;
@@ -622,6 +630,7 @@ function vTickets(){
   <div class="tabs2" id="ttabs"></div>
   <div class="tools">
    <input type="search" placeholder="Search this view…  (Ctrl+F)" value="${esc(F.t.q)}" data-f="t.q">
+   <select id="torder" aria-label="Order by date added to Noteit" title="Order by the date each issue was added to Noteit">${Object.entries(ORDERS).map(([k,l])=>`<option value="${k}" ${order()===k?'selected':''}>${l}</option>`).join('')}</select>
    <button class="btn" data-a="saveView">Save as view</button>
    <button class="btn" data-a="colsMenu" data-keep>Columns</button>
    <button class="btn" data-a="setMenu" data-keep>Settings ▾</button>
